@@ -48,7 +48,6 @@ No API key, build step, or package install is needed to use the browser course. 
 | `#/labs/state-scope` | Session, user, app, temp scopes; new session, switch user, restart, database mode |
 | `#/labs/router` | Fan-out checks, `JoinNode`, `AUTO`/`APPROVAL`/`DENY`/`CLARIFY`, human pause and resume |
 | `#/labs/pattern-picker` | Score a scenario against single agent, workflow, dynamic workflow, and collaborative team |
-| `#/labs/eval` | Eval Gate: trajectory and response thresholds, literal vs semantic judge |
 | `#/capstone` | Architecture, six deliverables, checklist, rubric, report export |
 | `#/research` | Findings, stale claims, and grouped sources |
 
@@ -56,7 +55,7 @@ Progress, quiz answers, lab checkboxes, capstone checks, and field notes are sto
 
 ## Four-week syllabus
 
-The same fictional company, Northstar Outdoors, runs through every week: week 1 builds a triage agent, week 2 adds state and guardrails, week 3 replaces prompt choreography with a graph workflow, and week 4 evaluates and hardens the capstone.
+The same fictional company, Northstar Outdoors, runs through every week: week 1 builds a triage agent, week 2 adds state and guardrails, week 3 replaces prompt choreography with a graph workflow, and week 4 hardens the capstone.
 
 ### Week 1 — Foundations
 Model + instruction + tools. Build a support triage agent.
@@ -88,10 +87,10 @@ Graphs, routes, teams. Build the Refund Desk Workflow.
 ### Week 4 — Production
 Harden and defend the capstone.
 
-16. Evaluation that gates changes
+16. Checks that gate changes
 17. Observability: traces, metrics, and the cost of a turn
 18. Security, interop, and choosing a runtime
-19. Capstone sprint: build, evaluate, harden
+19. Capstone sprint: build and harden
 20. Capstone review and what to learn next
 
 ## Interactive labs
@@ -104,17 +103,17 @@ The labs are deterministic in-browser simulations, not calls to a live model. Th
 | State Scope | Where state lives | Write all four key types, start a new session, switch users, restart the server; compare in-memory and database modes |
 | Refund Router | Code decides control flow | Run order `1042` (`AUTO`), `1088` (`APPROVAL`), `1099` (`DENY`), and missing details (`CLARIFY`); pause, approve/reject, and inspect the run log |
 | Pattern Picker | Pick the simplest orchestration | Score fixed steps vs model-chosen steps vs changing teams; see why a deterministic workflow usually wins for known refund rules |
-| Eval Gate | Evaluation as a gate | Change trajectory and response thresholds; compare a literal judge with a semantic rubric judge; fail a run before it reaches users |
+| Gate | Validation as a gate | Change trajectory and response thresholds; compare a literal judge with a semantic rubric judge; fail a run before it reaches users |
 | Compass | Scenario recommendations | Try demo scenarios; read the recommendation it returns |
 
 ## Capstone
 
-**Northstar Support Copilot** must triage a request, look up the order, apply a deterministic refund policy, enforce the `$150` human-approval threshold and `$500` hard cap in code, pause for approval through `RequestInput`, deny ineligible or fraud-flagged requests, and produce a grounded reply with a trace and an evaluation suite.
+**Northstar Support Copilot** must triage a request, look up the order, apply a deterministic refund policy, enforce the `$150` human-approval threshold and `$500` hard cap in code, pause for approval through `RequestInput`, deny ineligible or fraud-flagged requests, and produce a grounded reply with a trace and a validation suite.
 
 The capstone page includes:
 
 - Target architecture diagram: deterministic checks fan out to a `JoinNode`, `risk_router` selects a route, and one final LLM node writes the reply.
-- Six deliverables: working agent package, orchestration map, safety memo, evaluation set, observability plan, and a five-minute demo.
+- Six deliverables: working agent package, orchestration map, safety memo, validation set, observability plan, and a five-minute demo.
 - A 12-item definition-of-done checklist with local progress.
 - A four-level rubric across six axes.
 - Markdown export of all course progress.
@@ -140,9 +139,9 @@ Research is primary-source first: official docs, release notes, package metadata
 Key findings taught in the course:
 
 - **ADK 2 uses a graph workflow runtime.** Agents, tools, and Python functions are nodes; edges define control flow; `START` is the entry point. Legacy `_run_async_impl()` overrides are bypassed by the 2.x engine.
-- **Version skew is real.** Python is the reference implementation and has the deepest evaluation/cloud tooling; non-Python feature matrices differ. Pin the SDK version you test.
+- **Version skew is real.** Python is the reference implementation and has the deepest testing/cloud tooling; non-Python feature matrices differ. Pin the SDK version you test.
 - **Guardrails belong in code.** Tool confirmation pauses a call, but the docs note it is not supported with DatabaseSessionService or VertexAiSessionService; pair confirmation with in-tool policy, callbacks, or deterministic routing.
-- **Evaluate trajectories, not just prose.** ADK includes exact/in-order/any-order trajectory criteria, response matching, rubric scoring, groundedness, safety, and user simulation. Token and call counts are informational efficiency metrics.
+- **Check trajectories, not just prose.** ADK includes exact/in-order/any-order trajectory criteria, response matching, rubric scoring, groundedness, safety, and user simulation. Token and call counts are informational efficiency metrics.
 - **MCP and A2A are integration boundaries, not orchestration substitutes.** Use a Workflow when your control flow is known; use MCP for tools and A2A for cross-stack agents.
 - **Old tutorials go stale quickly.** Claims that ADK 2 supports only Python/Go, that Python 3.10 is enough, or that custom execution should override `_run_async_impl()` are outdated for 2.17.1.
 
@@ -177,7 +176,7 @@ Checked on December 31, 2026:
 
 - `node --check` passed for `assets/app.js`, `assets/labs.js`, and all five `assets/data/*.js` files.
 - Browser crawl of all 30 routes (home, 20 lessons, lab index, six labs, capstone, research): zero route failures, zero page errors, zero console errors.
-- Lab branches verified: event-loop injection/approval/refund, router `AUTO`/`APPROVAL`/`DENY`/risk, state-scope in-memory and database restart behavior, eval-gate threshold/judge behavior, pattern-picker scoring, compass recommendations.
+- Lab branches verified: event-loop injection/approval/refund, router `AUTO`/`APPROVAL`/`DENY`/risk, state-scope in-memory and database restart behavior, gate threshold/judge behavior, pattern-picker scoring, compass recommendations.
 - Persistence verified across reload: lesson completion, quiz answer, lab checkbox, field note, and capstone check; report export produced a 3,110-byte Markdown file with the expected sections.
 - Mobile checked at 390px and 320px across all 30 routes: no horizontal overflow or expanded layout viewport; menu/sidebar open and Escape-close behavior verified.
 - Every cited external URL returned HTTP 200; all internal hash links resolved; all external links use `target="_blank"` with `noopener noreferrer`.
