@@ -59,7 +59,7 @@ Progress, quiz answers, lab checkboxes, capstone checks, and field notes are sto
 The same fictional company, Northstar Outdoors, runs through every week: week 1 builds a triage agent, week 2 adds state and guardrails, week 3 replaces prompt choreography with a graph workflow, and week 4 evaluates and hardens the capstone.
 
 ### Week 1 — Foundations
-Model + instruction + tools. Ship a support triage agent.
+Model + instruction + tools. Build a support triage agent.
 
 1. Meet ADK 2: the runtime
 2. The event loop, made visible
@@ -68,7 +68,7 @@ Model + instruction + tools. Ship a support triage agent.
 5. Week 1 build: Support Triage Agent
 
 ### Week 2 — State & Guardrails
-Memory, callbacks, consent. Ship a guarded refund agent.
+Memory, callbacks, consent. Build a guarded refund agent.
 
 6. Sessions, state, and the prefix rule
 7. Callbacks: control points without subclassing
@@ -77,7 +77,7 @@ Memory, callbacks, consent. Ship a guarded refund agent.
 10. Week 2 build: Guarded Refund Agent
 
 ### Week 3 — Orchestration
-Graphs, routes, teams. Ship the Refund Desk Workflow.
+Graphs, routes, teams. Build the Refund Desk Workflow.
 
 11. Graph workflows: draw the control flow
 12. Routes, fan-out/join, and bounded loops
@@ -86,7 +86,7 @@ Graphs, routes, teams. Ship the Refund Desk Workflow.
 15. Week 3 build: Refund Desk Workflow
 
 ### Week 4 — Production
-Eval, traces, ship. Defend the capstone.
+Eval and traces. Defend the capstone.
 
 16. Evaluation that gates changes
 17. Observability: traces, metrics, and the cost of a turn
@@ -142,7 +142,7 @@ Key findings taught in the course:
 - **ADK 2 uses a graph workflow runtime.** Agents, tools, and Python functions are nodes; edges define control flow; `START` is the entry point. Legacy `_run_async_impl()` overrides are bypassed by the 2.x engine.
 - **Version skew is real.** Python is the reference implementation and has the deepest evaluation/cloud tooling; non-Python feature matrices differ. Pin the SDK version you test.
 - **Guardrails belong in code.** Tool confirmation pauses a call, but the docs note it is not supported with DatabaseSessionService or VertexAiSessionService; pair confirmation with in-tool policy, callbacks, or deterministic routing.
-- **Evaluate trajectories, not just prose.** ADK ships exact/in-order/any-order trajectory criteria, response matching, rubric scoring, groundedness, safety, and user simulation. Token and call counts are informational efficiency metrics.
+- **Evaluate trajectories, not just prose.** ADK includes exact/in-order/any-order trajectory criteria, response matching, rubric scoring, groundedness, safety, and user simulation. Token and call counts are informational efficiency metrics.
 - **MCP and A2A are integration boundaries, not orchestration substitutes.** Use a Workflow when your control flow is known; use MCP for tools and A2A for cross-stack agents.
 - **Old tutorials go stale quickly.** Claims that ADK 2 supports only Python/Go, that Python 3.10 is enough, or that custom execution should override `_run_async_impl()` are outdated for 2.17.1.
 
