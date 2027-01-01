@@ -8,7 +8,6 @@ A four-week, browser-based course on Google's **Agent Development Kit (ADK) 2.x*
 - **6 interactive labs** that make the runtime visible without an API key or network call.
 - **60 quiz questions**, local progress/notes persistence, and a Markdown progress export.
 - **1 capstone** with a target architecture, deliverables, rubric, and 12-item checklist.
-- **1 runnable reference implementation** in `reference/`, verified against `google-adk==2.17.1`.
 - **1 research dossier** in the app and in [`RESEARCH.md`](RESEARCH.md).
 
 Course target and verification date: **ADK Python 2.17.1**, verified **December 31, 2026**.
@@ -121,9 +120,7 @@ The capstone page includes:
 - A four-level rubric across six axes.
 - Markdown export of all course progress.
 
-## Runnable reference implementation
-
-`reference/northstar/` contains the complete Week 3 graph from the course as a runnable ADK project: 13 nodes, 20 edges, 11 model-free tests.
+## Deployment status
 
 ### Agent Runtime deployment
 
@@ -133,30 +130,7 @@ When enabled, the home page includes a **Test the deployed Northstar agent** cha
 
 > **Note:** The chat widget is a public demo proxy, responses may take a few seconds, and requests may be rate-limited (10 messages/min per IP). Don’t send personal data.
 
-> **Status:** The live preview is disabled, and the Agent Runtime engine, Cloud Run proxy service (`northstar-chat-proxy`), and proxy service account have all been deleted. The widget makes no Vertex AI calls. To re-enable, redeploy the reference to Agent Runtime, recreate the `northstar-chat-proxy` service account with `roles/aiplatform.user`, redeploy the proxy from `chat-proxy/` (see `chat-proxy/README.md`), and restore the endpoint in `assets/data/meta.js` with `enabled: true`.
-
-Redeploy the reference from `reference/` with `agents-cli deploy --project=gen-lang-client-0223527689 --region=us-central1 --no-confirm-project --no-wait`.
-
-### Run locally
-
-```bash
-cd reference
-python -m venv .venv
-# Windows: .venv\Scripts\activate
-# macOS/Linux: source .venv/bin/activate
-python -m pip install "google-adk==2.17.1"
-copy northstar\.env.example northstar\.env
-# set GOOGLE_CLOUD_PROJECT or use the commented Gemini API alternative
-adk web northstar
-```
-
-Run the tests without a model or key:
-
-```bash
-python -m unittest discover -s tests -v
-```
-
-See [`reference/README.md`](reference/README.md) for the route table, sample inputs, and assumptions. The reference is optional; the browser course does not import it.
+> **Status:** The live preview is disabled. The Agent Runtime engine, Cloud Run proxy service (`northstar-chat-proxy`), and proxy service account have all been deleted, and the reference implementation has been removed from this repository. The widget makes no Vertex AI calls.
 
 ## Research and version basis
 
@@ -195,26 +169,17 @@ The full dossier, stale-claim table, and source notes are in the app at `#/resea
 ├── main.py                     # local static server and browser opener
 ├── README.md
 ├── RESEARCH.md
-├── assets/
-│   ├── styles.css              # responsive editorial design system
-│   ├── app.js                  # hash router, lessons, quiz, progress, export
-│   ├── labs.js                 # six deterministic lab simulators
-│   ├── data/
-│   │   ├── meta.js             # course metadata, research dossier, capstone
-│   │   ├── week1.js            # days 1–5
-│   │   ├── week2.js            # days 6–10
-│   │   ├── week3.js            # days 11–15
-│   │   └── week4.js            # days 16–20
-│   └── fonts/                  # local WOFF2: Bricolage Grotesque, Newsreader, JetBrains Mono
-└── reference/
-    ├── README.md
-    ├── northstar/
-    │   ├── __init__.py
-    │   ├── agent.py            # ADK web entrypoint
-    │   ├── refund_desk.py      # workflow, policy, routing, approval
-    │   └── .env.example
-    └── tests/
-        └── test_policy.py      # model-free policy and router tests
+└── assets/
+    ├── styles.css              # responsive editorial design system
+    ├── app.js                  # hash router, lessons, quiz, progress, export
+    ├── labs.js                 # six deterministic lab simulators
+    ├── data/
+    │   ├── meta.js             # course metadata, research dossier, capstone
+    │   ├── week1.js            # days 1–5
+    │   ├── week2.js            # days 6–10
+    │   ├── week3.js            # days 11–15
+    │   └── week4.js            # days 16–20
+    └── fonts/                  # local WOFF2: Bricolage Grotesque, Newsreader, JetBrains Mono
 ```
 
 The pre-existing project files (`.venv/`, `.idea/`, `pyproject.toml`, `uv.lock`, `.python-version`) were left in place. `main.py` now serves the tutorial instead of the original placeholder.
@@ -229,12 +194,9 @@ Checked on December 31, 2026:
 - Persistence verified across reload: lesson completion, quiz answer, lab checkbox, field note, and capstone check; report export produced a 3,110-byte Markdown file with the expected sections.
 - Mobile checked at 390px and 320px across all 30 routes: no horizontal overflow or expanded layout viewport; menu/sidebar open and Escape-close behavior verified.
 - Every cited external URL returned HTTP 200; all internal hash links resolved; all external links use `target="_blank"` with `noopener noreferrer`.
-- `ruff check main.py reference/` passed.
-- Reference implementation: 11 model-free unit tests passed; graph has 13 nodes and 20 edges; `adk web northstar` loaded the agent and `/list-apps` returned `["northstar"]` (startup check used a placeholder key; no live model call was made).
 
 ## Limits
 
-- The six browser labs are concept simulators, not the ADK runtime. Use the `reference/` project or your own `adk web` project to run real agents.
-- The reference's final `compose_reply` node needs a valid Gemini API key. The deterministic checks and routing tests do not.
+- The six browser labs are concept simulators, not the ADK runtime. Use your own `adk web` project to run real agents.
 - Version-specific behavior is marked in the lessons. Re-verify release notes and APIs before upgrading past `google-adk==2.17.1`.
 - This is educational material. Northstar Outdoors is fictional; nothing here moves real money.
