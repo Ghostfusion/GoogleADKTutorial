@@ -6,7 +6,7 @@ A four-week, browser-based course on Google's **Agent Development Kit (ADK) 2.x*
 
 - **20 daily lessons**, five per week, with objectives, code, quizzes, and source notes.
 - **6 interactive labs** that make the runtime visible without an API key or network call.
-- **60 quiz questions** and local progress/notes persistence.
+- **60 quiz questions** with local progress and notes.
 - **1 capstone** with a target architecture.
 - **1 research dossier** in the app and in [`RESEARCH.md`](RESEARCH.md).
 
@@ -175,7 +175,7 @@ Checked on December 31, 2026:
 - `node --check` passed for `assets/app.js`, `assets/labs.js`, and all five `assets/data/*.js` files.
 - Browser crawl of all 30 routes (home, 20 lessons, lab index, six labs, capstone, research): zero route failures, zero page errors, zero console errors.
 - Lab branches verified: event-loop injection/approval/refund, router `AUTO`/`APPROVAL`/`DENY`/risk, state-scope in-memory and database restart behavior, gate threshold/judge behavior, pattern-picker scoring, compass recommendations.
-- Persistence verified across reload: lesson completion, quiz answer, lab checkbox, field note, and capstone check.
+- Saved state verified across reload: lesson completion, quiz answer, lab checkbox, field note, and capstone check.
 - Mobile checked at 390px and 320px across all 30 routes: no horizontal overflow or expanded layout viewport; menu/sidebar open and Escape-close behavior verified.
 - Every cited external URL returned HTTP 200; all internal hash links resolved; all external links use `target="_blank"` with `noopener noreferrer`.
 
