@@ -49,7 +49,7 @@ No API key, build step, or package install is needed to use the browser course. 
 | `#/labs/router` | Fan-out checks, `JoinNode`, `AUTO`/`APPROVAL`/`DENY`/`CLARIFY`, human pause and resume |
 | `#/labs/pattern-picker` | Score a scenario against single agent, workflow, dynamic workflow, and collaborative team |
 | `#/labs/eval` | Eval Gate: trajectory and response thresholds, literal vs semantic judge |
-| `#/labs/deploy-compass` | Runtime choice tradeoffs: managed runtime, serverless containers, Kubernetes, local |
+| `#/labs/deploy-compass` | Runtime choice tradeoffs: managed runtime, Kubernetes, local |
 | `#/capstone` | Architecture, six deliverables, checklist, rubric, report export |
 | `#/research` | Findings, stale claims, and grouped sources |
 
