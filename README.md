@@ -49,7 +49,7 @@ No API key, build step, or package install is needed to use the browser course. 
 | `#/labs/router` | Fan-out checks, `JoinNode`, `AUTO`/`APPROVAL`/`DENY`/`CLARIFY`, human pause and resume |
 | `#/labs/pattern-picker` | Score a scenario against single agent, workflow, dynamic workflow, and collaborative team |
 | `#/labs/eval` | Eval Gate: trajectory and response thresholds, literal vs semantic judge |
-| `#/labs/deploy-compass` | Runtime choice tradeoffs: local, remote |
+| `#/labs/deploy-compass` | Runtime choice tradeoffs: local |
 | `#/capstone` | Architecture, six deliverables, checklist, rubric, report export |
 | `#/research` | Findings, stale claims, and grouped sources |
 
@@ -106,7 +106,7 @@ The labs are deterministic in-browser simulations, not calls to a live model. Th
 | Refund Router | Code decides control flow | Run order `1042` (`AUTO`), `1088` (`APPROVAL`), `1099` (`DENY`), and missing details (`CLARIFY`); pause, approve/reject, and inspect the run log |
 | Pattern Picker | Pick the simplest orchestration | Score fixed steps vs model-chosen steps vs changing teams; see why a deterministic workflow usually wins for known refund rules |
 | Eval Gate | Evaluation as a gate | Change trajectory and response thresholds; compare a literal judge with a semantic rubric judge; fail a run before it reaches users |
-| Deploy Compass | Runtime tradeoffs | Try local demo and remote runtime scenarios; read the recommendation and the tradeoff it accepts |
+| Deploy Compass | Runtime tradeoffs | Try local demo scenarios; read the recommendation and the tradeoff it accepts |
 
 ## Capstone
 
