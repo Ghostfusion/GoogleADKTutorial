@@ -131,7 +131,7 @@ The capstone page includes:
 
 The reference is also deployed to Vertex AI Agent Runtime (Agent Engine) in `us-central1`:
 
-The home page includes a **Test the deployed Northstar agent** chat widget. It calls a small public Cloud Run proxy in `chat-proxy/` (`northstar-chat-proxy`), which authenticates to Agent Runtime server-side and handles `RequestInput` approval pauses. Users can try order `1042` (auto refund), `1088` (human approval), and `1099` (denied).
+When enabled, the home page includes a **Test the deployed Northstar agent** chat widget. It calls a small public Cloud Run proxy in `chat-proxy/` (`northstar-chat-proxy`), which authenticates to Agent Runtime server-side and handles `RequestInput` approval pauses. Users can try order `1042` (auto refund), `1088` (human approval), and `1099` (denied).
 
 > **Note:** The chat widget is a public demo proxy, responses may take a few seconds, and requests may be rate-limited (10 messages/min per IP). Don’t send personal data.
 
