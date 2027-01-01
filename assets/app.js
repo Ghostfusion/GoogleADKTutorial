@@ -192,7 +192,7 @@
         "</ul>" +
         '<div class="live-agent-links">' +
           '<a class="btn btn-small" href="' + esc(cfg.consoleUrl || "#/capstone") + '" target="_blank" rel="noopener noreferrer">Open Agent Runtime console ' + icon("external", 13) + "</a>" +
-          '<span class="live-agent-note">Public demo proxy · may be rate-limited (10 messages/min per IP) · don’t send personal data</span>' +
+          '<span class="live-agent-note">Public demo proxy · replies may take a few seconds · may be rate-limited (10 messages/min per IP) · don’t send personal data</span>' +
         "</div>" +
       "</div>" +
       '<div class="chat-card" data-chat-card>' +
