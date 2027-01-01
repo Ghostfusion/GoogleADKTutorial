@@ -131,6 +131,8 @@ The capstone page includes:
 
 The reference is also deployed to Vertex AI Agent Runtime (Agent Engine) in `us-central1`:
 
+The home page includes a **Test the deployed Northstar agent** chat widget. It calls a small public Cloud Run proxy in `chat-proxy/` (`northstar-chat-proxy`), which authenticates to Agent Runtime server-side and handles `RequestInput` approval pauses. Users can try order `1042` (auto refund), `1088` (human approval), and `1099` (denied).
+
 - **Agent Runtime:** `projects/604625787895/locations/us-central1/reasoningEngines/1989708952094375936`
 - **Project:** `gen-lang-client-0223527689` (Gemini Project)
 - **Console:** https://console.cloud.google.com/vertex-ai/agents/agent-engines/locations/us-central1/agent-engines/1989708952094375936?project=gen-lang-client-0223527689
