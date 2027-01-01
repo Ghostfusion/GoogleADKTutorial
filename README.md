@@ -107,7 +107,7 @@ The labs are deterministic in-browser simulations, not calls to a live model. Th
 
 ## Capstone
 
-**Northstar Support Copilot** must triage a request, look up the order, apply a deterministic refund policy, enforce the `$150` human-approval threshold and `$500` hard cap in code, pause for approval through `RequestInput`, deny ineligible or fraud-flagged requests, and produce a grounded reply with a summary and validation checks.
+**Northstar Support Copilot** must triage a request, look up the order, apply a deterministic refund policy, enforce the `$150` human-approval threshold and `$500` hard cap in code, pause for approval through `RequestInput`, deny ineligible or fraud-flagged requests, and produce a grounded reply with a summary.
 
 The capstone page includes:
 
