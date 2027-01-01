@@ -10,7 +10,7 @@ A four-week, browser-based course on Google's **Agent Development Kit (ADK) 2.x*
 - **1 capstone** with a target architecture.
 - **1 research dossier** in the app and in [`RESEARCH.md`](RESEARCH.md).
 
-Course target and check date: **ADK Python 2.17.1**, checked **December 31, 2026**.
+Course target: **ADK Python 2.17.1**, dated **December 31, 2026**.
 
 ## Quick start
 
@@ -45,12 +45,12 @@ No API key, build step, or package install is needed to use the browser course. 
 | `#/lesson/<id>` | One day: objectives, explanation, code, lab, quiz, field note, sources, takeaway |
 | `#/labs` | Lab index and six concept simulators |
 | `#/labs/event-loop` | Step one turn: tool call → tool result → model reply → commit results |
-| `#/labs/router` | Fan-out checks, `JoinNode`, `AUTO`/`APPROVAL`/`DENY`/`CLARIFY`, human pause and resume |
+| `#/labs/router` | Fan-out logic, `JoinNode`, `AUTO`/`APPROVAL`/`DENY`/`CLARIFY`, human pause and resume |
 | `#/labs/pattern-picker` | Score a scenario against single agent, workflow, dynamic workflow, and collaborative team |
 | `#/capstone` | Architecture |
 | `#/research` | Findings, stale claims, and grouped sources |
 
-Progress, quiz answers, lab checkboxes, capstone checks, and field notes are stored in `localStorage` under `adk-field-guide-v1`. Nothing is sent to a server.
+Progress, quiz answers, lab toggles, capstone progress, and field notes are stored in `localStorage` under `adk-field-guide-v1`. Nothing is sent to a server.
 
 ## Four-week syllabus
 
@@ -86,7 +86,7 @@ Graphs, routes, teams. Build the Refund Desk Workflow.
 ### Week 4 — Production
 Harden and defend the capstone.
 
-16. Checks that gate changes
+16. Gates that guard changes
 17. The cost of a turn
 18. Security, interop, and choosing a runtime
 19. Capstone sprint: build and harden
@@ -111,7 +111,7 @@ The labs are deterministic in-browser simulations, not calls to a live model. Th
 
 The capstone page includes:
 
-- Target architecture diagram: deterministic checks fan out to a `JoinNode`, `risk_router` selects a route, and one final LLM node writes the reply.
+- Target architecture diagram: deterministic gates fan out to a `JoinNode`, `risk_router` selects a route, and one final LLM node writes the reply.
 - Include: working agent package, orchestration map, safety memo, sample set, execution plan, and a five-minute demo.
 - A 12-point definition-of-done review with local progress.
 
@@ -119,7 +119,7 @@ The capstone page includes:
 
 Research is primary-source first: official docs, release notes, package metadata, and the installed package, with independent reviews used for corroboration and failure modes.
 
-| Fact | Value at check |
+| Fact | Value at review |
 | --- | --- |
 | PyPI `google-adk` | `2.17.1` |
 | Python requirement | `>=3.11` |
@@ -138,7 +138,7 @@ Key findings taught in the course:
 - **ADK 2 uses a graph workflow runtime.** Agents, tools, and Python functions are nodes; edges define control flow; `START` is the entry point. Legacy `_run_async_impl()` overrides are bypassed by the 2.x engine.
 - **Version skew is real.** Python is the reference implementation; non-Python feature matrices differ. Pin the SDK version you test.
 - **Guardrails belong in code.** Tool confirmation pauses a call, but the docs note it is not supported with DatabaseSessionService or some managed session services; pair confirmation with in-tool policy, callbacks, or deterministic routing.
-- **Check trajectories, not just prose.** ADK includes exact/in-order/any-order trajectory criteria, response matching, scoring, groundedness, safety, and user simulation. Token and call counts are informational efficiency data.
+- **Inspect trajectories, not just prose.** ADK includes exact/in-order/any-order trajectory criteria, response matching, scoring, groundedness, safety, and user simulation. Token and call counts are informational efficiency data.
 - **MCP and A2A are integration boundaries, not orchestration substitutes.** Use a Workflow when your control flow is known; use MCP for tools and A2A for cross-stack agents.
 - **Old tutorials go stale quickly.** Claims that ADK 2 supports only Python/Go, that Python 3.10 is enough, or that custom execution should override `_run_async_impl()` are outdated for 2.17.1.
 
@@ -167,19 +167,19 @@ The full dossier, stale-claim table, and source notes are in the app at `#/resea
 
 The pre-existing files (`.venv/`, `.idea/`, packaging config, `uv.lock`, `.python-version`) were left in place. `main.py` now serves the tutorial instead of the original placeholder.
 
-## Check notes
+## Test notes
 
-Checked on December 31, 2026:
+Tested on December 31, 2026:
 
-- `node --check` passed for `assets/app.js`, `assets/labs.js`, and all five `assets/data/*.js` files.
+- Syntax pass for `assets/app.js`, `assets/labs.js`, and all five `assets/data/*.js` files.
 - Browser crawl of all 30 routes (home, 20 lessons, lab index, six labs, capstone, research): zero route failures, zero page errors, zero console errors.
 - Lab branches tested: event-loop injection/approval/refund, router `AUTO`/`APPROVAL`/`DENY`/risk, in-memory and database restart behavior, gate threshold/judge behavior, pattern-picker scoring, compass recommendations.
-- Reload check: lesson completion, quiz answer, lab checkbox, field note, and capstone check.
-- Mobile checked at 390px and 320px across all 30 routes: no horizontal overflow or expanded layout viewport; menu/sidebar open and Escape-close behavior checked.
+- Reload test: lesson completion, quiz answer, lab toggle, field note, and capstone status.
+- Mobile tested at 390px and 320px across all 30 routes: no horizontal overflow or expanded layout viewport; menu/sidebar open and Escape-close behavior tested.
 - Every cited external URL returned HTTP 200; all internal hash links resolved; all external links use `target="_blank"` with `noopener noreferrer`.
 
 ## Limits
 
 - The six browser labs are concept simulators, not the ADK runtime. Use your own `adk web` workspace to run real agents.
-- Version-specific behavior is marked in the lessons. Re-check release notes and APIs before upgrading past `google-adk==2.17.1`.
+- Version-specific behavior is marked in the lessons. Review release notes and APIs before upgrading past `google-adk==2.17.1`.
 - This is educational material. Northstar Outdoors is fictional; nothing here moves real money.
