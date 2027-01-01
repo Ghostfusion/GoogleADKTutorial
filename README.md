@@ -2,6 +2,8 @@
 
 A four-week, browser-based course on Google's **Agent Development Kit (ADK) 2.x**, built around one evolving project: **Northstar Support Copilot**.
 
+**Live tutorial:** https://ghostfusion.github.io/GoogleADKTutorial/
+
 - **20 daily lessons**, five per week, with objectives, code, traces, quizzes, and source notes.
 - **6 interactive labs** that make the runtime visible without an API key or network call.
 - **60 quiz questions**, local progress/notes persistence, and a Markdown progress export.
