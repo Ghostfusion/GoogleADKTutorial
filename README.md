@@ -86,7 +86,7 @@ Graphs, routes, teams. Build the Refund Desk Workflow.
 15. Week 3 build: Refund Desk Workflow
 
 ### Week 4 — Production
-Eval and traces. Defend the capstone.
+Harden and defend the capstone.
 
 16. Evaluation that gates changes
 17. Observability: traces, metrics, and the cost of a turn
