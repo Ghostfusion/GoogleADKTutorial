@@ -7,15 +7,6 @@ window.ADK_META = {
   adkVersion: "2.17.1",
   adkGa: "May 19, 2026",
   agentsCliVersion: "1.19.0",
-  liveAgent: {
-    enabled: false,
-    endpoint: "",
-    runtime: "",
-    project: "gen-lang-client-0223527689",
-    region: "us-central1",
-    model: "gemini-4-hydrogen",
-    consoleUrl: "https://console.cloud.google.com/vertex-ai/agents/agent-engines?project=gen-lang-client-0223527689"
-  },
   hero: {
     eyebrow: "Field manual · ADK 2.x · 2026 edition",
     title: "Build agents that survive contact with production.",

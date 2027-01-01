@@ -133,237 +133,6 @@
   }
 
   /* ----------------------------------------------------------------------
-     Live agent chat widget
-     ---------------------------------------------------------------------- */
-  const CHAT_GREETING = "Hi! I'm the Northstar refund desk. Tell me your order ID, what went wrong, and how much you paid. I can auto-approve up to $150, pause for human approval above that, or explain a denial.";
-  let chatState = newChatState();
-  let chatController = null;
-
-  function newChatState() {
-    return {
-      sessionId: null,
-      messages: [{ role: "assistant", text: CHAT_GREETING }],
-      pendingInterrupt: null,
-      busy: false
-    };
-  }
-
-  function chatEndpoint() {
-    if (META.liveAgent && META.liveAgent.enabled === false) return "";
-    return window.ADK_CHAT_ENDPOINT || (META.liveAgent && META.liveAgent.endpoint) || "";
-  }
-
-  function chatRoleLabel(role) {
-    if (role === "user") return "You";
-    if (role === "error") return "Connection";
-    return "Northstar";
-  }
-
-  function renderChatMessages() {
-    return chatState.messages.map(function (message) {
-      return '<div class="chat-msg chat-msg--' + esc(message.role) + '">' +
-        '<span class="chat-who">' + esc(chatRoleLabel(message.role)) + "</span>" +
-        "<p>" + esc(message.text) + "</p></div>";
-    }).join("");
-  }
-
-  function renderLiveAgentSection() {
-    const cfg = META.liveAgent || {};
-    const available = !!chatEndpoint();
-    const prompts = [
-      { label: "Auto refund · order 1042", prompt: "Order 1042 arrived damaged; I paid $89." },
-      { label: "Human approval · order 1088", prompt: "Order 1088 arrived damaged; I paid $420." },
-      { label: "Flagged order · order 1099", prompt: "Order 1099 arrived damaged; I paid $210." },
-      { label: "Missing order ID", prompt: "I need help with a refund." }
-    ];
-    const promptButtons = prompts.map(function (item) {
-      return '<button class="chat-chip" type="button" data-action="chat-prompt" data-prompt="' + esc(item.prompt) + '">' + esc(item.label) + "</button>";
-    }).join("");
-    const title = available ? "Test the deployed Northstar agent." : "Live Northstar preview is paused.";
-    const lede = available
-      ? "The Week 3 refund graph is running on Vertex AI Agent Runtime. Ask for a refund and watch deterministic checks, a code router, and one final model reply work together."
-      : "Live Vertex AI calls are disabled right now. The reference agent and its Agent Runtime deployment remain available; inspect the console or run the reference locally.";
-    const note = available
-      ? "Public demo proxy · replies may take a few seconds · may be rate-limited (10 messages/min per IP) · don’t send personal data"
-      : "Live demo paused · no Vertex AI calls are being made";
-
-    return '<section class="live-agent-section" id="live-agent" aria-labelledby="live-agent-title">' +
-      '<div class="live-agent-copy">' +
-        '<p class="eyebrow">Live agent · Agent Runtime</p>' +
-        '<h2 id="live-agent-title">' + esc(title) + "</h2>" +
-        '<p class="live-agent-lede">' + esc(lede) + "</p>" +
-        '<ul class="live-agent-points">' +
-          '<li><strong>Order 1042 · $89</strong><span>Auto-approved under the $150 threshold. Look for refund ID RF-1042.</span></li>' +
-          '<li><strong>Order 1088 · $420</strong><span>Pauses for human approval. Approve or reject with the buttons, or type yes or no.</span></li>' +
-          '<li><strong>Order 1099 · $210</strong><span>Flagged order. Code denies it before any model writes a reply.</span></li>' +
-          '<li><strong>No order ID</strong><span>The graph asks for the missing details instead of guessing.</span></li>' +
-        "</ul>" +
-        '<div class="live-agent-links">' +
-          '<a class="btn btn-small" href="' + esc(cfg.consoleUrl || "#/capstone") + '" target="_blank" rel="noopener noreferrer">Open Agent Runtime console ' + icon("external", 13) + "</a>" +
-          '<span class="live-agent-note">' + esc(note) + "</span>" +
-        "</div>" +
-      "</div>" +
-      '<div class="chat-card" data-chat-card>' +
-        '<div class="chat-head">' +
-          '<div class="chat-ident"><span class="chat-dot" aria-hidden="true"></span><strong>northstar</strong><span>Agent Runtime · ' + esc(cfg.region || "us-central1") + "</span></div>" +
-          '<span class="chat-model">' + esc(cfg.model || "gemini") + "</span>" +
-        "</div>" +
-        '<div class="chat-log" data-chat-log role="log" aria-live="polite" aria-label="Conversation with Northstar"></div>' +
-        '<div class="chat-approval" data-chat-approval hidden></div>' +
-        '<div class="chat-quick" data-chat-quick aria-label="Example prompts">' + (available ? promptButtons : "") + "</div>" +
-        '<div class="chat-compose">' +
-          '<input class="chat-input" id="chat-input" type="text" data-chat-input maxlength="600" autocomplete="off" placeholder="Ask about an order..." aria-label="Message Northstar"' + (available ? "" : " disabled") + ">" +
-          '<button class="btn btn-primary btn-small" type="button" data-action="chat-send"' + (available ? "" : " disabled") + ">Send</button>" +
-        "</div>" +
-        '<div class="chat-foot"><span data-chat-status role="status">Ready</span><button class="chat-reset" type="button" data-action="chat-reset">Reset chat</button></div>' +
-        (available ? "" : '<p class="chat-offline">The live preview is paused; no Vertex AI calls are being made. Open the Agent Runtime console or run the reference locally.</p>') +
-      "</div>" +
-    "</section>";
-  }
-
-  function updateChatUI() {
-    const card = document.querySelector("[data-chat-card]");
-    if (!card) return;
-    const log = card.querySelector("[data-chat-log]");
-    if (log) {
-      log.innerHTML = renderChatMessages();
-      log.scrollTop = log.scrollHeight;
-    }
-    const available = !!chatEndpoint();
-    const approvals = card.querySelector("[data-chat-approval]");
-    if (approvals) {
-      if (chatState.pendingInterrupt && !chatState.busy) {
-        approvals.hidden = false;
-        approvals.innerHTML = '<span class="chat-approval-label">Human decision required</span>' +
-          '<button class="btn btn-small btn-primary" type="button" data-action="chat-approval" data-value="yes">Approve refund</button>' +
-          '<button class="btn btn-small" type="button" data-action="chat-approval" data-value="no">Reject</button>';
-      } else {
-        approvals.hidden = true;
-        approvals.innerHTML = "";
-      }
-    }
-    const quick = card.querySelector("[data-chat-quick]");
-    if (quick) quick.hidden = chatState.busy || !!chatState.pendingInterrupt;
-    const input = card.querySelector("[data-chat-input]");
-    if (input) {
-      input.disabled = !available || chatState.busy;
-      input.placeholder = chatState.pendingInterrupt ? "Reply yes or no..." : "Ask about an order...";
-    }
-    const send = card.querySelector('[data-action="chat-send"]');
-    if (send) send.disabled = !available || chatState.busy;
-    const status = card.querySelector("[data-chat-status]");
-    if (status) {
-      status.textContent = !available
-        ? "Live preview paused"
-        : chatState.busy
-          ? "Northstar is thinking…"
-          : chatState.pendingInterrupt
-            ? "Waiting for your approval"
-            : "Ready";
-    }
-    card.classList.toggle("is-busy", chatState.busy);
-  }
-
-  function scrollToLiveAgent() {
-    const section = document.getElementById("live-agent");
-    if (!section) return;
-    section.scrollIntoView({ behavior: "smooth", block: "start" });
-    const input = section.querySelector("[data-chat-input]");
-    if (input && !input.disabled) window.setTimeout(function () { input.focus({ preventScroll: true }); }, 450);
-  }
-
-  async function requestChat(payload) {
-    const endpoint = chatEndpoint();
-    if (!endpoint || chatState.busy) return false;
-    if (chatController) chatController.abort();
-    const controller = new AbortController();
-    chatController = controller;
-    chatState.busy = true;
-    updateChatUI();
-    let success = false;
-    try {
-      const response = await fetch(endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-        signal: controller.signal
-      });
-      let data = {};
-      try { data = await response.json(); } catch (error) { data = {}; }
-      if (!response.ok) throw new Error(data.error || "The live agent is unavailable right now.");
-      if (data.sessionId) chatState.sessionId = data.sessionId;
-      if (data.interrupt) {
-        chatState.pendingInterrupt = { id: data.interrupt.id, message: data.interrupt.message || "The agent is waiting for approval." };
-        chatState.messages.push({ role: "assistant", text: chatState.pendingInterrupt.message });
-      } else {
-        chatState.pendingInterrupt = null;
-        chatState.messages.push({ role: "assistant", text: data.reply || "The agent returned an empty reply." });
-      }
-      success = true;
-    } catch (error) {
-      if (error && error.name === "AbortError") return false;
-      chatState.messages.push({ role: "error", text: (error && error.message) || "The live agent is unavailable right now." });
-    } finally {
-      if (chatController === controller) {
-        chatState.busy = false;
-        chatController = null;
-        updateChatUI();
-      }
-    }
-    return success;
-  }
-
-  async function sendChatMessage(text) {
-    const trimmed = String(text == null ? "" : text).trim();
-    if (!chatEndpoint() || chatState.busy || !trimmed) return;
-    if (chatState.pendingInterrupt) {
-      const answer = trimmed.toLowerCase();
-      if (answer === "yes" || answer === "no") {
-        await resumeChatDecision(answer);
-        return;
-      }
-      chatState.messages.push({ role: "assistant", text: "Please approve or reject the pending refund first. Use the buttons or type yes or no." });
-      updateChatUI();
-      return;
-    }
-    chatState.messages.push({ role: "user", text: trimmed });
-    await requestChat({ message: trimmed, sessionId: chatState.sessionId });
-  }
-
-  async function resumeChatDecision(value) {
-    if (!chatState.pendingInterrupt || chatState.busy) return;
-    const pending = chatState.pendingInterrupt;
-    chatState.messages.push({ role: "user", text: value === "yes" ? "Yes, approve the refund." : "No, reject the refund." });
-    chatState.pendingInterrupt = null;
-    const ok = await requestChat({
-      sessionId: chatState.sessionId,
-      resume: { interruptId: pending.id, value: value }
-    });
-    if (!ok && !chatState.pendingInterrupt) {
-      chatState.pendingInterrupt = pending;
-      updateChatUI();
-    }
-  }
-
-  function sendChatFromInput() {
-    const input = document.querySelector("[data-chat-input]");
-    if (!input || input.disabled) return;
-    const text = input.value.trim();
-    if (!text) return;
-    input.value = "";
-    sendChatMessage(text);
-  }
-
-  function resetChat() {
-    if (chatController) {
-      chatController.abort();
-      chatController = null;
-    }
-    chatState = newChatState();
-    updateChatUI();
-  }
-
-  /* ----------------------------------------------------------------------
      Highlighting
      ---------------------------------------------------------------------- */
   const KEYWORDS = [
@@ -538,14 +307,12 @@
           '<h1>Build agents that <span class="hl">survive</span> contact with production.</h1>' +
           '<p class="hero-lede">' + esc(META.hero.lede) + "</p>" +
           '<div class="hero-actions"><a class="btn btn-primary" href="' + ctaHref + '">' + esc(ctaLabel) + " " + icon("arrow", 16) + '</a>' +
-          '<a class="btn" href="#/labs">Open the labs</a>' +
-          '<button class="btn" type="button" data-action="scroll-live">' + (chatEndpoint() ? "Test live agent" : "Live agent paused") + '</button></div>' +
+          '<a class="btn" href="#/labs">Open the labs</a></div>' +
           '<ul class="hero-meta"><li>ADK Python ' + esc(META.adkVersion) + "</li><li>Research verified " + esc(META.verified) + "</li><li>No API key needed for browser labs</li></ul>" +
         "</div>" +
         heroTrace() +
       "</section>" +
       '<section class="stats-strip" aria-label="Course at a glance">' + stats + "</section>" +
-      renderLiveAgentSection() +
       '<section aria-labelledby="route-title">' +
         '<div class="section-head"><div><p class="eyebrow">The route</p><h2 id="route-title">From one agent to a production system.</h2></div>' +
         "<p>Each week adds one layer and ends with a build. The same Northstar project grows with you — no disconnected toy examples.</p></div>" +
@@ -1054,16 +821,6 @@
       answerQuiz(actionEl.dataset.quiz, Number(actionEl.dataset.q), Number(actionEl.dataset.opt));
     } else if (action === "copy-code") {
       copyCode(actionEl);
-    } else if (action === "scroll-live") {
-      scrollToLiveAgent();
-    } else if (action === "chat-send") {
-      sendChatFromInput();
-    } else if (action === "chat-prompt") {
-      sendChatMessage(actionEl.dataset.prompt);
-    } else if (action === "chat-reset") {
-      resetChat();
-    } else if (action === "chat-approval") {
-      resumeChatDecision(actionEl.dataset.value);
     } else if (action === "open-sidebar") {
       const sidebar = document.querySelector(".course-sidebar");
       const scrim = document.querySelector(".sidebar-scrim");
@@ -1122,11 +879,6 @@
   }
 
   function handleKeydown(event) {
-    if (event.key === "Enter" && !event.shiftKey && event.target.closest("[data-chat-input]")) {
-      event.preventDefault();
-      sendChatFromInput();
-      return;
-    }
     if (event.key === "Escape") {
       closeMenu();
       closeSidebar();
@@ -1175,7 +927,6 @@
     }
 
     updateChrome();
-    updateChatUI();
     if (route.name === "capstone") updateCapstoneUI();
     const rootEl = document.documentElement;
     const previousBehavior = rootEl.style.scrollBehavior;
