@@ -8,7 +8,8 @@ window.ADK_META = {
   adkGa: "May 19, 2026",
   agentsCliVersion: "1.19.0",
   liveAgent: {
-    endpoint: "https://northstar-chat-proxy-604625787895.us-central1.run.app/api/chat",
+    enabled: false,
+    endpoint: "",
     runtime: "projects/604625787895/locations/us-central1/reasoningEngines/1989708952094375936",
     project: "gen-lang-client-0223527689",
     region: "us-central1",

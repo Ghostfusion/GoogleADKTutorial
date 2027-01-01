@@ -11,6 +11,8 @@ The public tutorial at https://ghostfusion.github.io/GoogleADKTutorial/ is stati
 
 Deployed service: `https://northstar-chat-proxy-604625787895.us-central1.run.app/api/chat`
 
+> **Status:** Disabled. `LIVE_CHAT_ENABLED=0` makes `/api/chat` return `503` before any Vertex AI call, and the Cloud Run service account's `roles/aiplatform.user` binding is removed. The tutorial widget is also disabled in `assets/data/meta.js`.
+
 ## Environment
 
 | Variable | Purpose |
@@ -18,6 +20,7 @@ Deployed service: `https://northstar-chat-proxy-604625787895.us-central1.run.app
 | `AGENT_RUNTIME_URL` | Full service URL `https://us-central1-aiplatform.googleapis.com/v1/projects/PROJECT/locations/us-central1/reasoningEngines/ID` |
 | `ALLOWED_ORIGINS` | Comma-separated browser origins allowed to call `/api/chat` |
 | `RATE_LIMIT_PER_MINUTE` | Per-IP request limit; defaults to `10` |
+| `LIVE_CHAT_ENABLED` | Kill switch for `/api/chat`; set to `0` to reject requests with `503` before any Vertex AI call |
 
 ## Local run
 
@@ -43,7 +46,7 @@ gcloud run deploy northstar-chat-proxy \
   --min-instances 0 \
   --max-instances 2 \
   --concurrency 4 \
-  --set-env-vars AGENT_RUNTIME_URL=...,ALLOWED_ORIGINS=https://ghostfusion.github.io
+  --set-env-vars AGENT_RUNTIME_URL=...,ALLOWED_ORIGINS=https://ghostfusion.github.io,LIVE_CHAT_ENABLED=0
 ```
 
-The Cloud Run service account (`northstar-chat-proxy@gen-lang-client-0223527689.iam.gserviceaccount.com`) has `roles/aiplatform.user` so it can call the Agent Runtime engine.
+The Cloud Run service account (`northstar-chat-proxy@gen-lang-client-0223527689.iam.gserviceaccount.com`) needs `roles/aiplatform.user` only when the live preview is enabled. Restore that binding, set `LIVE_CHAT_ENABLED=1`, and restore the proxy endpoint in `assets/data/meta.js` with `enabled: true` to re-enable it.

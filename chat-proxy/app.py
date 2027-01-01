@@ -29,6 +29,7 @@ ALLOWED_ORIGINS = {
     if origin.strip()
 }
 RATE_LIMIT_PER_MINUTE = int(os.environ.get("RATE_LIMIT_PER_MINUTE", "10"))
+LIVE_CHAT_ENABLED = os.environ.get("LIVE_CHAT_ENABLED", "true").strip().lower() not in {"0", "false", "no", "off"}
 USER_ID = "tutorial-web"
 SCOPE = "https://www.googleapis.com/auth/cloud-platform"
 SESSION_RE = re.compile(r"^[A-Za-z0-9_-]{8,80}$")
@@ -213,7 +214,7 @@ def add_cors_headers(response):
 
 @app.route("/healthz", methods=["GET"])
 def healthz():
-    return jsonify({"ok": True, "agent": "northstar"})
+    return jsonify({"ok": True, "agent": "northstar", "enabled": LIVE_CHAT_ENABLED})
 
 
 @app.route("/api/chat", methods=["OPTIONS"])
@@ -223,6 +224,8 @@ def chat_preflight():
 
 @app.route("/api/chat", methods=["POST"])
 def chat():
+    if not LIVE_CHAT_ENABLED:
+        raise AgentError(503, "The live demo is disabled.")
     if not _allow_request():
         raise AgentError(429, "Too many requests. Wait a minute and try again.")
 

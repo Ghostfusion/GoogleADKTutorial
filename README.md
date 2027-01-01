@@ -135,6 +135,8 @@ The home page includes a **Test the deployed Northstar agent** chat widget. It c
 
 > **Note:** The chat widget is a public demo proxy, responses may take a few seconds, and requests may be rate-limited (10 messages/min per IP). Don’t send personal data.
 
+> **Status:** The live preview is currently disabled. The widget makes no Vertex AI calls, the Cloud Run proxy rejects `/api/chat` with `503` via `LIVE_CHAT_ENABLED=0`, and the proxy service account no longer has `roles/aiplatform.user`. To re-enable, set `LIVE_CHAT_ENABLED=1`, restore that role, and restore the endpoint in `assets/data/meta.js` with `enabled: true`.
+
 - **Agent Runtime:** `projects/604625787895/locations/us-central1/reasoningEngines/1989708952094375936`
 - **Project:** `gen-lang-client-0223527689` (Gemini Project)
 - **Console:** https://console.cloud.google.com/vertex-ai/agents/agent-engines/locations/us-central1/agent-engines/1989708952094375936?project=gen-lang-client-0223527689

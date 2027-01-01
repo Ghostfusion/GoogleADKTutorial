@@ -149,6 +149,7 @@
   }
 
   function chatEndpoint() {
+    if (META.liveAgent && META.liveAgent.enabled === false) return "";
     return window.ADK_CHAT_ENDPOINT || (META.liveAgent && META.liveAgent.endpoint) || "";
   }
 
@@ -178,12 +179,19 @@
     const promptButtons = prompts.map(function (item) {
       return '<button class="chat-chip" type="button" data-action="chat-prompt" data-prompt="' + esc(item.prompt) + '">' + esc(item.label) + "</button>";
     }).join("");
+    const title = available ? "Test the deployed Northstar agent." : "Live Northstar preview is paused.";
+    const lede = available
+      ? "The Week 3 refund graph is running on Vertex AI Agent Runtime. Ask for a refund and watch deterministic checks, a code router, and one final model reply work together."
+      : "Live Vertex AI calls are disabled right now. The reference agent and its Agent Runtime deployment remain available; inspect the console or run the reference locally.";
+    const note = available
+      ? "Public demo proxy · replies may take a few seconds · may be rate-limited (10 messages/min per IP) · don’t send personal data"
+      : "Live demo paused · no Vertex AI calls are being made";
 
     return '<section class="live-agent-section" id="live-agent" aria-labelledby="live-agent-title">' +
       '<div class="live-agent-copy">' +
         '<p class="eyebrow">Live agent · Agent Runtime</p>' +
-        '<h2 id="live-agent-title">Test the deployed Northstar agent.</h2>' +
-        '<p class="live-agent-lede">The Week 3 refund graph is running on Vertex AI Agent Runtime. Ask for a refund and watch deterministic checks, a code router, and one final model reply work together.</p>' +
+        '<h2 id="live-agent-title">' + esc(title) + "</h2>" +
+        '<p class="live-agent-lede">' + esc(lede) + "</p>" +
         '<ul class="live-agent-points">' +
           '<li><strong>Order 1042 · $89</strong><span>Auto-approved under the $150 threshold. Look for refund ID RF-1042.</span></li>' +
           '<li><strong>Order 1088 · $420</strong><span>Pauses for human approval. Approve or reject with the buttons, or type yes or no.</span></li>' +
@@ -192,7 +200,7 @@
         "</ul>" +
         '<div class="live-agent-links">' +
           '<a class="btn btn-small" href="' + esc(cfg.consoleUrl || "#/capstone") + '" target="_blank" rel="noopener noreferrer">Open Agent Runtime console ' + icon("external", 13) + "</a>" +
-          '<span class="live-agent-note">Public demo proxy · replies may take a few seconds · may be rate-limited (10 messages/min per IP) · don’t send personal data</span>' +
+          '<span class="live-agent-note">' + esc(note) + "</span>" +
         "</div>" +
       "</div>" +
       '<div class="chat-card" data-chat-card>' +
@@ -202,13 +210,13 @@
         "</div>" +
         '<div class="chat-log" data-chat-log role="log" aria-live="polite" aria-label="Conversation with Northstar"></div>' +
         '<div class="chat-approval" data-chat-approval hidden></div>' +
-        '<div class="chat-quick" data-chat-quick aria-label="Example prompts">' + promptButtons + "</div>" +
+        '<div class="chat-quick" data-chat-quick aria-label="Example prompts">' + (available ? promptButtons : "") + "</div>" +
         '<div class="chat-compose">' +
           '<input class="chat-input" id="chat-input" type="text" data-chat-input maxlength="600" autocomplete="off" placeholder="Ask about an order..." aria-label="Message Northstar"' + (available ? "" : " disabled") + ">" +
           '<button class="btn btn-primary btn-small" type="button" data-action="chat-send"' + (available ? "" : " disabled") + ">Send</button>" +
         "</div>" +
         '<div class="chat-foot"><span data-chat-status role="status">Ready</span><button class="chat-reset" type="button" data-action="chat-reset">Reset chat</button></div>' +
-        (available ? "" : '<p class="chat-offline">The live preview is offline right now. Try the Agent Runtime console link, or run the reference locally.</p>') +
+        (available ? "" : '<p class="chat-offline">The live preview is paused; no Vertex AI calls are being made. Open the Agent Runtime console or run the reference locally.</p>') +
       "</div>" +
     "</section>";
   }
@@ -246,7 +254,7 @@
     const status = card.querySelector("[data-chat-status]");
     if (status) {
       status.textContent = !available
-        ? "Live preview unavailable"
+        ? "Live preview paused"
         : chatState.busy
           ? "Northstar is thinking…"
           : chatState.pendingInterrupt
@@ -531,7 +539,7 @@
           '<p class="hero-lede">' + esc(META.hero.lede) + "</p>" +
           '<div class="hero-actions"><a class="btn btn-primary" href="' + ctaHref + '">' + esc(ctaLabel) + " " + icon("arrow", 16) + '</a>' +
           '<a class="btn" href="#/labs">Open the labs</a>' +
-          '<button class="btn" type="button" data-action="scroll-live">Test live agent</button></div>' +
+          '<button class="btn" type="button" data-action="scroll-live">' + (chatEndpoint() ? "Test live agent" : "Live agent paused") + '</button></div>' +
           '<ul class="hero-meta"><li>ADK Python ' + esc(META.adkVersion) + "</li><li>Research verified " + esc(META.verified) + "</li><li>No API key needed for browser labs</li></ul>" +
         "</div>" +
         heroTrace() +
