@@ -106,7 +106,7 @@ The labs are deterministic in-browser simulations, not calls to a live model. Th
 | Refund Router | Code decides control flow | Run order `1042` (`AUTO`), `1088` (`APPROVAL`), `1099` (`DENY`), and missing details (`CLARIFY`); pause, approve/reject, and inspect the run log |
 | Pattern Picker | Pick the simplest orchestration | Score fixed steps vs model-chosen steps vs changing teams; see why a deterministic workflow usually wins for known refund rules |
 | Eval Gate | Evaluation as a gate | Change trajectory and response thresholds; compare a literal judge with a semantic rubric judge; fail a run before it reaches users |
-| Deploy Compass | Runtime tradeoffs | Try local demo, hosted runtime, and container scenarios; read the recommendation and the tradeoff it accepts |
+| Deploy Compass | Runtime tradeoffs | Try local demo and hosted runtime scenarios; read the recommendation and the tradeoff it accepts |
 
 ## Capstone
 
