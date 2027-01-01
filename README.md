@@ -44,8 +44,7 @@ No API key, build step, or package install is needed to use the browser course. 
 | `#/course` | All 20 lessons grouped by week |
 | `#/lesson/<id>` | One day: objectives, explanation, code, lab, quiz, field note, sources, takeaway |
 | `#/labs` | Lab index and six concept simulators |
-| `#/labs/event-loop` | Step one turn: tool call → tool result → model reply → state commit |
-| `#/labs/state-scope` | Session, user, app, temp scopes; new session, switch user, restart, database mode |
+| `#/labs/event-loop` | Step one turn: tool call → tool result → model reply → commit results |
 | `#/labs/router` | Fan-out checks, `JoinNode`, `AUTO`/`APPROVAL`/`DENY`/`CLARIFY`, human pause and resume |
 | `#/labs/pattern-picker` | Score a scenario against single agent, workflow, dynamic workflow, and collaborative team |
 | `#/capstone` | Architecture |
@@ -55,7 +54,7 @@ Progress, quiz answers, lab checkboxes, capstone checks, and field notes are sto
 
 ## Four-week syllabus
 
-The same fictional company, Northstar Outdoors, runs through every week: week 1 builds a triage agent, week 2 adds state and guardrails, week 3 replaces prompt choreography with a graph workflow, and week 4 hardens the capstone.
+The same fictional company, Northstar Outdoors, runs through every week: week 1 builds a triage agent, week 2 adds memory and guardrails, week 3 replaces prompt choreography with a graph workflow, and week 4 hardens the capstone.
 
 ### Week 1 — Foundations
 Model + instruction + tools. Build a support triage agent.
@@ -66,10 +65,10 @@ Model + instruction + tools. Build a support triage agent.
 4. Instructions, models, and structured output
 5. Week 1 build: Support Triage Agent
 
-### Week 2 — State & Guardrails
+### Week 2 — Memory & Guardrails
 Memory, callbacks, consent. Build a guarded refund agent.
 
-6. Sessions, state, and the prefix rule
+6. Sessions, memory, and the prefix rule
 7. Callbacks: control points without subclassing
 8. Safety and human confirmation
 9. Memory and context engineering
@@ -99,8 +98,8 @@ The labs are deterministic in-browser simulations, not calls to a live model. Th
 
 | Lab | Concept | What to try |
 | --- | --- | --- |
-| Event Loop | One turn at a time | Step through invocation → model events → tool results → state commit; switch to the approval case and watch the pause; try the injection case and watch code block it |
-| State Scope | Where state lives | Write all four key types, start a new session, switch users, restart the server; compare in-memory and database modes |
+| Event Loop | One turn at a time | Step through invocation → model events → tool results → commit results; switch to the approval case and watch the pause; try the injection case and watch code block it |
+| Scope | Where data lives | Write all four key types, start a new session, switch users, restart the server; compare in-memory and database modes |
 | Refund Router | Code decides control flow | Run order `1042` (`AUTO`), `1088` (`APPROVAL`), `1099` (`DENY`), and missing details (`CLARIFY`); pause, approve/reject, and inspect the run history |
 | Pattern Picker | Pick the simplest orchestration | Score fixed steps vs model-chosen steps vs changing teams; see why a deterministic workflow usually wins for known refund rules |
 | Gate | Validation as a gate | Change trajectory and response thresholds; compare a literal judge with a semantic judge; fail a run before it reaches users |
@@ -174,8 +173,8 @@ Checked on December 31, 2026:
 
 - `node --check` passed for `assets/app.js`, `assets/labs.js`, and all five `assets/data/*.js` files.
 - Browser crawl of all 30 routes (home, 20 lessons, lab index, six labs, capstone, research): zero route failures, zero page errors, zero console errors.
-- Lab branches verified: event-loop injection/approval/refund, router `AUTO`/`APPROVAL`/`DENY`/risk, state-scope in-memory and database restart behavior, gate threshold/judge behavior, pattern-picker scoring, compass recommendations.
-- State verified across reload: lesson completion, quiz answer, lab checkbox, field note, and capstone check.
+- Lab branches verified: event-loop injection/approval/refund, router `AUTO`/`APPROVAL`/`DENY`/risk, scope in-memory and database restart behavior, gate threshold/judge behavior, pattern-picker scoring, compass recommendations.
+- Verified across reload: lesson completion, quiz answer, lab checkbox, field note, and capstone check.
 - Mobile checked at 390px and 320px across all 30 routes: no horizontal overflow or expanded layout viewport; menu/sidebar open and Escape-close behavior verified.
 - Every cited external URL returned HTTP 200; all internal hash links resolved; all external links use `target="_blank"` with `noopener noreferrer`.
 
