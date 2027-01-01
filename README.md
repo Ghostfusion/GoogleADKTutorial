@@ -129,19 +129,15 @@ The capstone page includes:
 
 ### Agent Runtime deployment
 
-The reference is also deployed to Vertex AI Agent Runtime (Agent Engine) in `us-central1`:
+The previous Vertex AI Agent Runtime (Agent Engine) deployment in `us-central1` (project `gen-lang-client-0223527689`, engine `projects/604625787895/locations/us-central1/reasoningEngines/1989708952094375936`) has been deleted. No Agent Runtime engine remains deployed.
 
 When enabled, the home page includes a **Test the deployed Northstar agent** chat widget. It calls a small public Cloud Run proxy in `chat-proxy/` (`northstar-chat-proxy`), which authenticates to Agent Runtime server-side and handles `RequestInput` approval pauses. Users can try order `1042` (auto refund), `1088` (human approval), and `1099` (denied).
 
 > **Note:** The chat widget is a public demo proxy, responses may take a few seconds, and requests may be rate-limited (10 messages/min per IP). Don’t send personal data.
 
-> **Status:** The live preview is disabled, and the Cloud Run proxy service (`northstar-chat-proxy`) and its service account have been deleted. The widget makes no Vertex AI calls. To re-enable, recreate the `northstar-chat-proxy` service account with `roles/aiplatform.user`, redeploy the proxy from `chat-proxy/` (see `chat-proxy/README.md`), and restore the endpoint in `assets/data/meta.js` with `enabled: true`.
+> **Status:** The live preview is disabled, and the Agent Runtime engine, Cloud Run proxy service (`northstar-chat-proxy`), and proxy service account have all been deleted. The widget makes no Vertex AI calls. To re-enable, redeploy the reference to Agent Runtime, recreate the `northstar-chat-proxy` service account with `roles/aiplatform.user`, redeploy the proxy from `chat-proxy/` (see `chat-proxy/README.md`), and restore the endpoint in `assets/data/meta.js` with `enabled: true`.
 
-- **Agent Runtime:** `projects/604625787895/locations/us-central1/reasoningEngines/1989708952094375936`
-- **Project:** `gen-lang-client-0223527689` (Gemini Project)
-- **Console:** https://console.cloud.google.com/vertex-ai/agents/agent-engines/locations/us-central1/agent-engines/1989708952094375936?project=gen-lang-client-0223527689
-
-Redeploy from `reference/` with `agents-cli deploy --project=gen-lang-client-0223527689 --region=us-central1 --no-confirm-project --no-wait`.
+Redeploy the reference from `reference/` with `agents-cli deploy --project=gen-lang-client-0223527689 --region=us-central1 --no-confirm-project --no-wait`.
 
 ### Run locally
 

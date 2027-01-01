@@ -4,14 +4,9 @@ This is the runnable Week 3 reference from the ADK Field Guide, verified against
 
 It implements the full refund desk as an ADK 2 `Workflow`: deterministic extraction, parallel checks, a `JoinNode`, a code router, a `RequestInput` approval pause, and one final LLM node that writes the customer reply.
 
-## Deployed reference
+## Agent Runtime deployment
 
-The agent is deployed to Vertex AI Agent Runtime (Agent Engine) in `us-central1`:
-
-- **Agent Runtime ID:** `projects/604625787895/locations/us-central1/reasoningEngines/1989708952094375936`
-- **Project:** `gen-lang-client-0223527689` (Gemini Project)
-- **Console:** https://console.cloud.google.com/vertex-ai/agents/agent-engines/locations/us-central1/agent-engines/1989708952094375936?project=gen-lang-client-0223527689
-- **Agent card:** https://us-central1-aiplatform.googleapis.com/reasoningEngines/v1/projects/604625787895/locations/us-central1/reasoningEngines/1989708952094375936/api/a2a/northstar/.well-known/agent-card.json
+The previous deployment to Vertex AI Agent Runtime (Agent Engine) in `us-central1` (project `gen-lang-client-0223527689`, engine `projects/604625787895/locations/us-central1/reasoningEngines/1989708952094375936`) has been deleted. No Agent Runtime engine remains deployed.
 
 Redeploy from `reference/` after code changes:
 
