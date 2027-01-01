@@ -7,7 +7,7 @@ A four-week, browser-based course on Google's **Agent Development Kit (ADK) 2.x*
 - **20 daily lessons**, five per week, with objectives, code, quizzes, and source notes.
 - **6 interactive labs** that make the runtime visible without an API key or network call.
 - **60 quiz questions**, local progress/notes persistence, and a Markdown progress export.
-- **1 capstone** with a target architecture, components, rubric, and 12-item checklist.
+- **1 capstone** with a target architecture, artifacts, rubric, and 12-item checklist.
 - **1 research dossier** in the app and in [`RESEARCH.md`](RESEARCH.md).
 
 Course target and verification date: **ADK Python 2.17.1**, verified **December 31, 2026**.
@@ -48,7 +48,7 @@ No API key, build step, or package install is needed to use the browser course. 
 | `#/labs/state-scope` | Session, user, app, temp scopes; new session, switch user, restart, database mode |
 | `#/labs/router` | Fan-out checks, `JoinNode`, `AUTO`/`APPROVAL`/`DENY`/`CLARIFY`, human pause and resume |
 | `#/labs/pattern-picker` | Score a scenario against single agent, workflow, dynamic workflow, and collaborative team |
-| `#/capstone` | Architecture, six components, checklist, rubric, Markdown export |
+| `#/capstone` | Architecture, six artifacts, checklist, rubric, Markdown export |
 | `#/research` | Findings, stale claims, and grouped sources |
 
 Progress, quiz answers, lab checkboxes, capstone checks, and field notes are stored in `localStorage` under `adk-field-guide-v1`. Nothing is sent to a server. The capstone page exports the current state as Markdown and can reset it.
@@ -113,7 +113,7 @@ The labs are deterministic in-browser simulations, not calls to a live model. Th
 The capstone page includes:
 
 - Target architecture diagram: deterministic checks fan out to a `JoinNode`, `risk_router` selects a route, and one final LLM node writes the reply.
-- Six components: working agent package, orchestration map, safety memo, validation set, execution plan, and a five-minute demo.
+- Six artifacts: working agent package, orchestration map, safety memo, validation set, execution plan, and a five-minute demo.
 - A 12-item definition-of-done checklist with local progress.
 - A four-level rubric across six axes.
 - Markdown export of all course progress.
