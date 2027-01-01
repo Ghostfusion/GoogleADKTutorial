@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ADK Field Guide — Lesson Widget Gallery</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #080d1b; color: #edf2ff; font-family: "Segoe UI", system-ui, sans-serif; line-height: 1.55; }
+    main { max-width: 1000px; margin: 0 auto; padding: 38px 22px 80px; }
+    h1 { font-size: 38px; line-height: 1.08; letter-spacing: -0.04em; margin: 0 0 10px; }
+    h2 { font-size: 24px; letter-spacing: -0.03em; margin: 44px 0 4px; }
+    p { color: #96a6c5; margin: 0 0 16px; }
+    a { color: #7dd3fc; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 8px; }
+    nav a { text-decoration: none; border: 1px solid #263557; background: #101a31; color: #edf2ff; padding: 6px 10px; border-radius: 8px; font-size: 13px; }
+    .shot { margin: 16px 0 30px; border: 1px solid #263557; border-radius: 14px; overflow: hidden; background: #101a31; }
+    .shot img { display: block; width: 100%; height: auto; }
+    .shot figcaption { padding: 9px 13px; color: #96a6c5; font-size: 13px; border-top: 1px solid #263557; }
+    .kicker { color: #ffbd6b; font-family: Consolas, monospace; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; }
+    @media (max-width: 760px) { h1 { font-size: 31px; } }
+  </style>
+</head>
+<body>
+<main>
+  <div class="kicker">ADK Field Guide · interactive widgets</div>
+  <h1>Every lesson widget, captured in use.</h1>
+  <p>These are live captures of the running tutorial, with each widget exercised so the feedback, generated output, or approval state is visible.</p>
+
+  <nav>
+    <a href="index.html">Full page gallery</a>
+    <a href="#week1">Week 1</a>
+    <a href="#week2">Week 2</a>
+    <a href="#week3">Week 3</a>
+    <a href="#week4">Week 4</a>
+  </nav>
+
+  <h2 id="week1">Week 1 — Foundations</h2>
+  <figure class="shot"><img src="widgets/01-1-sort-agent-workflow.png" alt="Agent vs workflow sorter"><figcaption>Day 1 — Route the decision: agent vs deterministic workflow</figcaption></figure>
+  <figure class="shot"><img src="widgets/01-2-terminal-sim.png" alt="Terminal simulator"><figcaption>Day 2 — Command cockpit: simulated ADK terminal</figcaption></figure>
+  <figure class="shot"><img src="widgets/01-4-state-sorter.png" alt="State scope sorter"><figcaption>Day 4 — Put it in the right bucket: state scope sorter</figcaption></figure>
+  <figure class="shot"><img src="widgets/01-5-checklist.png" alt="Week 1 checklist"><figcaption>Day 5 — Week 1 exit checklist</figcaption></figure>
+
+  <h2 id="week2">Week 2 — Control</h2>
+  <figure class="shot"><img src="widgets/02-1-schema-builder.png" alt="Schema builder"><figcaption>Day 1 — Build a schema: generated Pydantic triage model</figcaption></figure>
+  <figure class="shot"><img src="widgets/02-2-delegation-sorter.png" alt="Delegation mode picker"><figcaption>Day 2 — Pick the operating mode: chat, task, or single_turn</figcaption></figure>
+  <figure class="shot"><img src="widgets/02-3-graph-builder.png" alt="Graph builder"><figcaption>Day 3 — Wire the graph: START, triage, router, route map</figcaption></figure>
+  <figure class="shot"><img src="widgets/02-4-trace-detective.png" alt="Trace detective"><figcaption>Day 4 — Trace detective: identify the first bad step</figcaption></figure>
+  <figure class="shot"><img src="widgets/02-5-checklist.png" alt="Week 2 checklist"><figcaption>Day 5 — Week 2 exit checklist</figcaption></figure>
+
+  <h2 id="week3">Week 3 — Trust</h2>
+  <figure class="shot"><img src="widgets/03-1-callback-picker.png" alt="Callback picker"><figcaption>Day 1 — Pick the interception point: callback or plugin</figcaption></figure>
+  <figure class="shot"><img src="widgets/03-2-approval-sim.png" alt="Approval simulator"><figcaption>Day 2 — Approval gate: human confirms ticket creation</figcaption></figure>
+  <figure class="shot"><img src="widgets/03-3-mcp-decision.png" alt="MCP decision"><figcaption>Day 3 — Integration architecture: MCP, sub-agent, or workflow</figcaption></figure>
+  <figure class="shot"><img src="widgets/03-4-context-sorter.png" alt="Context sorter"><figcaption>Day 4 — Context placement: state, memory, artifact, retrieval</figcaption></figure>
+  <figure class="shot"><img src="widgets/03-5-checklist.png" alt="Week 3 checklist"><figcaption>Day 5 — Week 3 exit checklist</figcaption></figure>
+
+  <h2 id="week4">Week 4 — Production</h2>
+  <figure class="shot"><img src="widgets/04-1-eval-builder.png" alt="Evaluation config builder"><figcaption>Day 1 — Evaluation config builder: generated test_config.json</figcaption></figure>
+  <figure class="shot"><img src="widgets/04-2-trace-explorer.png" alt="Trace explorer"><figcaption>Day 2 — Trace explorer: inspect a failing span</figcaption></figure>
+  <figure class="shot"><img src="widgets/04-3-deployment-chooser.png" alt="Deployment chooser"><figcaption>Day 3 — Pick the runtime: GKE recommendation</figcaption></figure>
+  <figure class="shot"><img src="widgets/04-4-savings-calc.png" alt="Cost calculator"><figcaption>Day 4 — Cost of control calculator</figcaption></figure>
+  <figure class="shot"><img src="widgets/04-5-capstone-planner.png" alt="Capstone planner"><figcaption>Day 5 — Capstone planner: generated project brief</figcaption></figure>
+  <figure class="shot"><img src="widgets/04-5-checklist.png" alt="Capstone checklist"><figcaption>Day 5 — Course completion checklist</figcaption></figure>
+</main>
+</body>
+</html>

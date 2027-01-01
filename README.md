@@ -1,185 +1,114 @@
-# ADK Field Guide
+# ADK Field Guide — a 4-week interactive tutorial
 
-A four-week, browser-based course on Google's **Agent Development Kit (ADK) 2.x**, built around one evolving example: **Northstar Support Copilot**.
+A self-contained, browser-based course that teaches Google's **Agent Development Kit (ADK 2.x)** by building one evolving project: **Campus Concierge**, a student-services agent.
 
-**Live tutorial:** https://ghostfusion.github.io/GoogleADKTutorial/
+Research snapshot: **2026-12-31**. Package observed: `google-adk 2.17.1` on PyPI. Python-first.
 
-- **20 daily lessons**, five per week, with objectives, code, quizzes, and source notes.
-- **6 interactive labs** that make the runtime visible without an API key or network call.
-- **60 quiz questions** with local progress and notes.
-- **1 capstone** with a target architecture.
-- **1 research dossier** in the app and in [`RESEARCH.md`](RESEARCH.md).
+## Start the tutorial
 
-Course target: **ADK Python 2.17.1**, dated **December 31, 2026**.
-
-## Quick start
-
-Requires Python 3.11+ for the tutorial server; it uses only the standard library.
+No build step, no npm install, no API key required for the interactive course.
 
 ```bash
-python main.py
+# from the repository root
+cd tutorial
+python -m http.server 8000
+# open http://localhost:8000
 ```
 
-This serves `http://127.0.0.1:8000/` and opens it in your browser. Options:
+Or open `tutorial/index.html` directly in a browser. Everything runs client-side; progress, quiz results, notes, and checklists are stored in your browser via `localStorage`.
+
+## What is inside
+
+| Path | What it is |
+|---|---|
+| `tutorial/` | The 20-lesson interactive course: 4 weeks, quizzes, notes, progress tracking, interactive widgets, and a capstone planner. |
+| `labs/` | Runnable Campus Concierge starter with deterministic tools, unit tests that need no API key, and starter Week 4 eval files. |
+| `research/ADK_RESEARCH.md` | Annotated research brief with 30 numbered primary references and the design decisions derived from them. |
+
+### Course map
+
+| Week | Theme | Lessons | Weekly build |
+|---|---|---|---|
+| 1 · Foundations | Think in contracts | Agent mental model, setup, tool contracts, sessions/state, build day | Campus Concierge v0.1: one agent, three tools, state |
+| 2 · Control | Put reasoning in its place | Structured output, agent teams, graph workflows, dynamic workflows, build day | Campus Concierge v1: typed triage + deterministic graph routes |
+| 3 · Trust | Make autonomy bounded | Callbacks/plugins, guardrails + confirmation, MCP, memory/artifacts/grounding, build day | Hardened agent: input screen, policy, approval gate |
+| 4 · Production | Prove it, observe it, ship it | Evaluation, observability, deployment, security/cost, capstone demo day | Eval gate, trace, deployment note, 5-minute demo |
+
+### Interactive pieces
+
+The tutorial is not a wall of text. It includes:
+
+- **Decision widgets** that validate architecture choices (agent vs workflow, state scope, delegation mode, integration boundary).
+- **A schema builder** that emits a Pydantic output model.
+- **A graph wiring exercise**, **trace detective**, and **trace explorer**.
+- **An approval simulator** for human-in-the-loop tool confirmation.
+- **An evaluation config builder** that emits `test_config.json`.
+- **A deployment chooser** and an illustrative **cost-of-control calculator**.
+- **A capstone planner** that generates a project brief, graph sketch, safety checklist, eval plan, and file layout.
+- Per-lesson quizzes with explanations, local notes, completion tracking, and a reset control.
+
+## Run the lab (optional live model track)
+
+The site and the tool unit tests work without credentials. A live ADK agent needs a Gemini API key or Google Cloud credentials.
 
 ```bash
-python main.py --port 8080
-python main.py --port 8080 --no-browser
+cd labs
+python -m venv .venv
+# Windows PowerShell: .venv\Scripts\Activate.ps1
+# macOS / Linux: source .venv/bin/activate
+pip install -r requirements.txt
 ```
 
-You can also use any static server from the repository root:
+Create `labs/campus_concierge/.env` with either a Gemini API key from Google AI Studio:
 
 ```bash
-python -m http.server 8765 --bind 127.0.0.1
-# open http://127.0.0.1:8765/
+GOOGLE_API_KEY="your-key"
 ```
 
-No API key, build step, or package install is needed to use the browser course. All fonts and scripts are local.
+or Google Cloud / Agent Platform settings:
 
-## What is in the browser course
-
-| Route | What it contains |
-| --- | --- |
-| `#/` | Course overview, four-week map, and progress ring |
-| `#/course` | All 20 lessons grouped by week |
-| `#/lesson/<id>` | One day: objectives, explanation, code, lab, quiz, field note, sources, takeaway |
-| `#/labs` | Lab index and six concept simulators |
-| `#/labs/event-loop` | Step one turn: tool call → tool result → model reply → commit results |
-| `#/labs/router` | Fan-out logic, `JoinNode`, `AUTO`/`APPROVAL`/`DENY`/`CLARIFY`, human pause and resume |
-| `#/labs/pattern-picker` | Score a scenario against single agent, workflow, dynamic workflow, and collaborative team |
-| `#/capstone` | Architecture |
-| `#/research` | Findings, stale claims, and grouped sources |
-
-Progress, quiz answers, lab toggles, capstone progress, and field notes are stored in `localStorage` under `adk-field-guide-v1`. Nothing is sent to a server.
-
-## Four-week syllabus
-
-The same fictional company, Northstar Outdoors, runs through every week: week 1 builds a triage agent, week 2 adds memory and guardrails, week 3 replaces prompt choreography with a graph workflow, and week 4 hardens the capstone.
-
-### Week 1 — Foundations
-Model + instruction + tools. Build a support triage agent.
-
-1. Meet ADK 2: the runtime
-2. The event loop, made visible
-3. Tools are contracts
-4. Instructions, models, and structured output
-5. Week 1 build: Support Triage Agent
-
-### Week 2 — Memory & Guardrails
-Memory, callbacks, consent. Build a guarded refund agent.
-
-6. Sessions, memory, and the prefix rule
-7. Callbacks: control points without subclassing
-8. Safety and human confirmation
-9. Memory and context engineering
-10. Week 2 build: Guarded Refund Agent
-
-### Week 3 — Orchestration
-Graphs, routes, teams. Build the Refund Desk Workflow.
-
-11. Graph workflows: draw the control flow
-12. Routes, fan-out/join, and bounded loops
-13. Human-in-the-loop and durable pauses
-14. Collaborative teams and dynamic workflows
-15. Week 3 build: Refund Desk Workflow
-
-### Week 4 — Production
-Harden and defend the capstone.
-
-16. Gates that guard changes
-17. The cost of a turn
-18. Security, interop, and choosing a runtime
-19. Capstone sprint: build and harden
-20. Capstone review and what to learn next
-
-## Interactive labs
-
-The labs are deterministic in-browser simulations, not calls to a live model. They are designed to make one concept each inspectable, resettable, and safe to break.
-
-| Lab | Concept | What to try |
-| --- | --- | --- |
-| Event Loop | One turn at a time | Step through invocation → model events → tool results → commit results; switch to the approval case and watch the pause; try the injection case and watch code block it |
-| Storage | Where data lives | Write all four key types, start a new session, switch users, restart the server; compare in-memory and database modes |
-| Refund Router | Code decides control flow | Run order `1042` (`AUTO`), `1088` (`APPROVAL`), `1099` (`DENY`), and missing details (`CLARIFY`); pause, approve/reject, and inspect the run history |
-| Pattern Picker | Pick the simplest orchestration | Score fixed steps vs model-chosen steps vs changing teams; see why a deterministic workflow usually wins for known refund rules |
-| Gate | Quality gate | Change trajectory and response thresholds; compare a literal judge with a semantic judge; fail a run before it reaches users |
-| Compass | Scenario recommendations | Try demo scenarios; read the recommendation it returns |
-
-## Capstone
-
-**Northstar Support Copilot** must triage a request, look up the order, apply a deterministic refund policy, enforce the `$150` human-approval threshold and `$500` hard cap in code, pause for approval through `RequestInput`, deny ineligible or fraud-flagged requests, and produce a grounded reply with a summary.
-
-The capstone page includes:
-
-- Target architecture diagram: deterministic gates fan out to a `JoinNode`, `risk_router` selects a route, and one final LLM node writes the reply.
-- Include: working agent package, orchestration map, safety memo, sample set, execution plan, and a five-minute demo.
-- A 12-point definition-of-done review with local progress.
-
-## Research and version basis
-
-Research is primary-source first: official docs, release notes, package metadata, and the installed package, with independent reviews used for corroboration and failure modes.
-
-| Fact | Value at review |
-| --- | --- |
-| PyPI `google-adk` | `2.17.1` |
-| Python requirement | `>=3.11` |
-| ADK Python 2.0 GA | May 19, 2026 |
-| `google/adk-python` v2.17.1 release | December 17, 2026 |
-| Maintained 1.x release | v1.40.0, December 18, 2026 |
-| GitHub stars | 22,898 |
-| License | Apache-2.0 |
-| `google/agents-cli` | v1.19.0 stable; v2.0.0 alpha |
-| Languages listed for ADK 2.0 | Python, TypeScript, Go, Java, Kotlin |
-| Official pages fetched | 78 |
-| URLs cited across lessons and dossier | 58; all returned HTTP 200 on December 31, 2026 |
-
-Key findings taught in the course:
-
-- **ADK 2 uses a graph workflow runtime.** Agents, tools, and Python functions are nodes; edges define control flow; `START` is the entry point. Legacy `_run_async_impl()` overrides are bypassed by the 2.x engine.
-- **Version skew is real.** Python is the reference implementation; non-Python feature matrices differ. Pin the SDK version you test.
-- **Guardrails belong in code.** Tool confirmation pauses a call, but the docs note it is not supported with DatabaseSessionService or some managed session services; pair confirmation with in-tool policy, callbacks, or deterministic routing.
-- **Inspect trajectories, not just prose.** ADK includes exact/in-order/any-order trajectory criteria, response matching, scoring, groundedness, safety, and user simulation. Token and call counts are informational efficiency data.
-- **MCP and A2A are integration boundaries, not orchestration substitutes.** Use a Workflow when your control flow is known; use MCP for tools and A2A for cross-stack agents.
-- **Old tutorials go stale quickly.** Claims that ADK 2 supports only Python/Go, that Python 3.10 is enough, or that custom execution should override `_run_async_impl()` are outdated for 2.17.1.
-
-The full dossier, stale-claim table, and source notes are in the app at `#/research` and in [`RESEARCH.md`](RESEARCH.md).
-
-## Repository layout
-
-```text
-.
-├── index.html                  # app shell
-├── main.py                     # local static server and browser opener
-├── README.md
-├── RESEARCH.md
-└── assets/
-    ├── styles.css              # responsive editorial design system
-    ├── app.js                  # hash router, lessons, quiz, progress
-    ├── labs.js                 # six deterministic lab simulators
-    ├── data/
-    │   ├── meta.js             # course metadata, research dossier, capstone
-    │   ├── week1.js            # days 1–5
-    │   ├── week2.js            # days 6–10
-    │   ├── week3.js            # days 11–15
-    │   └── week4.js            # days 16–20
-    └── fonts/                  # local WOFF2: Bricolage Grotesque, Newsreader, JetBrains Mono
+```bash
+GOOGLE_CLOUD_PROJECT="your-project"
+GOOGLE_CLOUD_LOCATION="us-central1"
+GOOGLE_GENAI_USE_VERTEXAI=True
 ```
 
-The pre-existing files (`.venv/`, `.idea/`, packaging config, `uv.lock`, `.python-version`) were left in place. `main.py` now serves the tutorial instead of the original placeholder.
+Then, from `labs/`:
 
-## Test notes
+```bash
+adk run campus_concierge
+# or the development UI (not for production)
+adk web --port 8000
+```
 
-Tested on December 31, 2026:
+Never commit `.env`. Add `.env` and `.venv/` to `.gitignore`.
 
-- Syntax pass for `assets/app.js`, `assets/labs.js`, and all five `assets/data/*.js` files.
-- Browser crawl of all 30 routes (home, 20 lessons, lab index, six labs, capstone, research): zero route failures, zero page errors, zero console errors.
-- Lab branches tested: event-loop injection/approval/refund, router `AUTO`/`APPROVAL`/`DENY`/risk, in-memory and database restart behavior, gate threshold/judge behavior, pattern-picker scoring, compass recommendations.
-- Reload test: lesson completion, quiz answer, lab toggle, field note, and capstone status.
-- Mobile tested at 390px and 320px across all 30 routes: no horizontal overflow or expanded layout viewport; menu/sidebar open and Escape-close behavior tested.
-- Every cited external URL returned HTTP 200; all internal hash links resolved; all external links use `target="_blank"` with `noopener noreferrer`.
+### Deterministic tests (no key needed)
 
-## Limits
+```bash
+cd labs
+python -m unittest discover -s tests -v
+```
 
-- The six browser labs are concept simulators, not the ADK runtime. Use your own `adk web` workspace to run real agents.
-- Version-specific behavior is marked in the lessons. Review release notes and APIs before upgrading past `google-adk==2.17.1`.
-- This is educational material. Northstar Outdoors is fictional; nothing here moves real money.
+## Research method
+
+The brief was built from official ADK documentation, Google engineering blogs, the ADK package metadata, Google codelabs, and the ADK repositories. Key findings that shaped the course:
+
+1. **ADK 2.0 is graph-first.** Python 2.0 reached GA on 2026-05-19. Agents execute as nodes in a workflow graph; legacy template workflows are deprecated in current docs.
+2. **Determinism is a security control.** Graph routes remove unauthorized paths and shrink context, not just latency.
+3. **Structured output has a trade-off.** `output_schema` disables tool calling and delegation, so specialists should be split.
+4. **Session state is not memory.** Prefixes and services define scope and persistence; production persistence must be configured explicitly, including on Cloud Run.
+5. **Evaluation is two-dimensional.** Trajectory quality and final-response quality both matter. LLM-judge criteria are useful but require credentials and cost; deterministic gates come first.
+6. **Observability has a privacy cost.** Trace content capture can expose prompts and user data; production should default it off or restrict access.
+7. **Managed does not mean automatic.** Agent Runtime, Cloud Run, and GKE trade operational control against ownership. Session and artifact persistence is a deliberate choice.
+
+See `research/ADK_RESEARCH.md` for the full evidence and source links.
+
+## Official links
+
+- ADK docs: https://adk.dev/
+- Docs index for LLMs: https://adk.dev/llms.txt
+- Python quickstart: https://adk.dev/get-started/python/index.md
+- ADK 2.0 guide: https://adk.dev/2.0/index.md
+- Repository: https://github.com/google/adk-python
+- Samples/recipes: https://github.com/google/adk-samples

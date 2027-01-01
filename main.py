@@ -1,54 +1,16 @@
-"""Serve the ADK Field Guide locally.
+# This is a sample Python script.
 
-Usage:
-    python main.py            # serves on http://127.0.0.1:8000 and opens a browser
-    python main.py --port 8080 --no-browser
-"""
-
-from __future__ import annotations
-
-import argparse
-import functools
-import http.server
-import socketserver
-import webbrowser
-from pathlib import Path
-
-ROOT = Path(__file__).resolve().parent
+# Press Shift+F10 to execute it or replace it with your code.
+# Press Double Shift to search everywhere for classes, files, tool windows, actions, and settings.
 
 
-class TutorialHandler(http.server.SimpleHTTPRequestHandler):
-    """Static handler with cache disabled so edits show up on refresh."""
-
-    def end_headers(self) -> None:
-        self.send_header("Cache-Control", "no-store, max-age=0")
-        super().end_headers()
+def print_hi(name):
+    # Use a breakpoint in the code line below to debug your script.
+    print(f'Hi, {name}')  # Press Ctrl+F8 to toggle the breakpoint.
 
 
-class ReusableTCPServer(socketserver.ThreadingTCPServer):
-    allow_reuse_address = True
-    daemon_threads = True
+# Press the green button in the gutter to run the script.
+if __name__ == '__main__':
+    print_hi('PyCharm')
 
-
-def main() -> None:
-    parser = argparse.ArgumentParser(description="Serve the ADK Field Guide tutorial.")
-    parser.add_argument("--port", type=int, default=8000, help="Port to bind (default: 8000).")
-    parser.add_argument("--host", default="127.0.0.1", help="Host to bind (default: 127.0.0.1).")
-    parser.add_argument("--no-browser", action="store_true", help="Do not open a browser window.")
-    args = parser.parse_args()
-
-    handler = functools.partial(TutorialHandler, directory=str(ROOT))
-    with ReusableTCPServer((args.host, args.port), handler) as httpd:
-        url = f"http://{args.host}:{args.port}/"
-        print(f"ADK Field Guide running at {url}")
-        print("Press Ctrl+C to stop.")
-        if not args.no_browser:
-            webbrowser.open(url)
-        try:
-            httpd.serve_forever()
-        except KeyboardInterrupt:
-            print("\nStopped.")
-
-
-if __name__ == "__main__":
-    main()
+# See PyCharm help at https://www.jetbrains.com/help/pycharm/

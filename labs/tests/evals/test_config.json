@@ -1,0 +1,33 @@
+{
+  "criteria": {
+    "tool_trajectory_avg_score": 1.0,
+    "response_match_score": 0.8,
+    "rubric_based_final_response_quality_v1": {
+      "threshold": 0.8,
+      "judge_model_options": {
+        "judge_model": "gemini-flash-latest",
+        "num_samples": 5
+      },
+      "rubrics": [
+        {
+          "rubric_id": "cites_only_tool_ids",
+          "rubric_content": {
+            "text_property": "The answer cites only course IDs returned by the search tool."
+          }
+        },
+        {
+          "rubric_id": "at_most_three",
+          "rubric_content": {
+            "text_property": "The answer gives no more than three recommendations."
+          }
+        },
+        {
+          "rubric_id": "abstains_when_empty",
+          "rubric_content": {
+            "text_property": "If no courses match, the answer says so plainly."
+          }
+        }
+      ]
+    }
+  }
+}

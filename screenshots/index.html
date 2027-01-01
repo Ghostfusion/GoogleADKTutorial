@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ADK Field Guide — Screenshot Gallery</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #080d1b; color: #edf2ff; font-family: "Segoe UI", system-ui, sans-serif; line-height: 1.55; }
+    main { max-width: 1160px; margin: 0 auto; padding: 38px 22px 80px; }
+    h1 { font-size: 38px; line-height: 1.08; letter-spacing: -0.04em; margin: 0 0 10px; }
+    h2 { font-size: 24px; letter-spacing: -0.03em; margin: 40px 0 4px; }
+    p { color: #96a6c5; margin: 0 0 16px; }
+    a { color: #7dd3fc; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 8px; }
+    nav a { text-decoration: none; border: 1px solid #263557; background: #101a31; color: #edf2ff; padding: 6px 10px; border-radius: 8px; font-size: 13px; }
+    .shot { margin: 14px 0 28px; border: 1px solid #263557; border-radius: 14px; overflow: hidden; background: #101a31; }
+    .shot img { display: block; width: 100%; height: auto; }
+    .shot figcaption { padding: 9px 13px; color: #96a6c5; font-size: 13px; border-top: 1px solid #263557; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid .shot { margin: 0; }
+    .week { margin-bottom: 8px; }
+    .kicker { color: #ffbd6b; font-family: Consolas, monospace; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; }
+    @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } h1 { font-size: 31px; } }
+  </style>
+</head>
+<body>
+<main>
+  <div class="kicker">ADK Field Guide · screenshot gallery</div>
+  <h1>Every section, captured from the running app.</h1>
+  <p>Captured at 1440×1000 on 2026-12-31 from the local server. The main sections are shown first, followed by all 20 lesson headers.</p>
+
+  <nav>
+    <a href="#main">Main sections</a>
+    <a href="widgets.html">Lesson widgets</a>
+    <a href="#week1">Week 1</a>
+    <a href="#week2">Week 2</a>
+    <a href="#week3">Week 3</a>
+    <a href="#week4">Week 4</a>
+  </nav>
+
+  <h2 id="main">Main sections</h2>
+  <p>Overview, the four weekly starting points, the blueprint lab, and the source library.</p>
+  <div class="grid">
+    <figure class="shot"><a href="main/00-overview.png"><img src="main/00-overview.png" alt="Course overview"></a><figcaption>Overview — hero, progress ring, and four-week route</figcaption></figure>
+    <figure class="shot"><a href="main/01-week1-foundations.png"><img src="main/01-week1-foundations.png" alt="Week 1 Foundations"></a><figcaption>Week 1 — Foundations · Day 1</figcaption></figure>
+    <figure class="shot"><a href="main/02-week2-control.png"><img src="main/02-week2-control.png" alt="Week 2 Control"></a><figcaption>Week 2 — Control · Day 1</figcaption></figure>
+    <figure class="shot"><a href="main/03-week3-trust.png"><img src="main/03-week3-trust.png" alt="Week 3 Trust"></a><figcaption>Week 3 — Trust · Day 1</figcaption></figure>
+    <figure class="shot"><a href="main/04-week4-production.png"><img src="main/04-week4-production.png" alt="Week 4 Production"></a><figcaption>Week 4 — Production · Day 1</figcaption></figure>
+    <figure class="shot"><a href="main/05-playground.png"><img src="main/05-playground.png" alt="Agent Blueprint Lab"></a><figcaption>Playground — Agent Blueprint Lab</figcaption></figure>
+    <figure class="shot"><a href="main/06-sources.png"><img src="main/06-sources.png" alt="Research library"></a><figcaption>Sources — research library</figcaption></figure>
+  </div>
+
+  <h2 id="week1">Week 1 — Foundations</h2>
+  <div class="grid">
+    <figure class="shot"><a href="lessons/week1-day1.png"><img src="lessons/week1-day1.png" alt="Week 1 Day 1"></a><figcaption>Day 1 — The agent is the smallest unit</figcaption></figure>
+    <figure class="shot"><a href="lessons/week1-day2.png"><img src="lessons/week1-day2.png" alt="Week 1 Day 2"></a><figcaption>Day 2 — From zero to `adk web`</figcaption></figure>
+    <figure class="shot"><a href="lessons/week1-day3.png"><img src="lessons/week1-day3.png" alt="Week 1 Day 3"></a><figcaption>Day 3 — Tools are prompts with type signatures</figcaption></figure>
+    <figure class="shot"><a href="lessons/week1-day4.png"><img src="lessons/week1-day4.png" alt="Week 1 Day 4"></a><figcaption>Day 4 — Sessions and state</figcaption></figure>
+    <figure class="shot"><a href="lessons/week1-day5.png"><img src="lessons/week1-day5.png" alt="Week 1 Day 5"></a><figcaption>Day 5 — Build Campus Concierge v0.1</figcaption></figure>
+  </div>
+
+  <h2 id="week2">Week 2 — Control</h2>
+  <div class="grid">
+    <figure class="shot"><a href="lessons/week2-day1.png"><img src="lessons/week2-day1.png" alt="Week 2 Day 1"></a><figcaption>Day 1 — Structured output beats hopeful parsing</figcaption></figure>
+    <figure class="shot"><a href="lessons/week2-day2.png"><img src="lessons/week2-day2.png" alt="Week 2 Day 2"></a><figcaption>Day 2 — Agent teams and delegation</figcaption></figure>
+    <figure class="shot"><a href="lessons/week2-day3.png"><img src="lessons/week2-day3.png" alt="Week 2 Day 3"></a><figcaption>Day 3 — Graphs: make the happy path inevitable</figcaption></figure>
+    <figure class="shot"><a href="lessons/week2-day4.png"><img src="lessons/week2-day4.png" alt="Week 2 Day 4"></a><figcaption>Day 4 — Dynamic workflows</figcaption></figure>
+    <figure class="shot"><a href="lessons/week2-day5.png"><img src="lessons/week2-day5.png" alt="Week 2 Day 5"></a><figcaption>Day 5 — Build Campus Concierge v1</figcaption></figure>
+  </div>
+
+  <h2 id="week3">Week 3 — Trust</h2>
+  <div class="grid">
+    <figure class="shot"><a href="lessons/week3-day1.png"><img src="lessons/week3-day1.png" alt="Week 3 Day 1"></a><figcaption>Day 1 — Callbacks and plugins</figcaption></figure>
+    <figure class="shot"><a href="lessons/week3-day2.png"><img src="lessons/week3-day2.png" alt="Week 3 Day 2"></a><figcaption>Day 2 — Guardrails and human approval</figcaption></figure>
+    <figure class="shot"><a href="lessons/week3-day3.png"><img src="lessons/week3-day3.png" alt="Week 3 Day 3"></a><figcaption>Day 3 — MCP and integration boundaries</figcaption></figure>
+    <figure class="shot"><a href="lessons/week3-day4.png"><img src="lessons/week3-day4.png" alt="Week 3 Day 4"></a><figcaption>Day 4 — Memory, artifacts, and grounding</figcaption></figure>
+    <figure class="shot"><a href="lessons/week3-day5.png"><img src="lessons/week3-day5.png" alt="Week 3 Day 5"></a><figcaption>Day 5 — Harden Campus Concierge</figcaption></figure>
+  </div>
+
+  <h2 id="week4">Week 4 — Production</h2>
+  <div class="grid">
+    <figure class="shot"><a href="lessons/week4-day1.png"><img src="lessons/week4-day1.png" alt="Week 4 Day 1"></a><figcaption>Day 1 — Evaluation: stop vibe-checking</figcaption></figure>
+    <figure class="shot"><a href="lessons/week4-day2.png"><img src="lessons/week4-day2.png" alt="Week 4 Day 2"></a><figcaption>Day 2 — Observability and traces</figcaption></figure>
+    <figure class="shot"><a href="lessons/week4-day3.png"><img src="lessons/week4-day3.png" alt="Week 4 Day 3"></a><figcaption>Day 3 — Deployment choices</figcaption></figure>
+    <figure class="shot"><a href="lessons/week4-day4.png"><img src="lessons/week4-day4.png" alt="Week 4 Day 4"></a><figcaption>Day 4 — Security, cost, and control</figcaption></figure>
+    <figure class="shot"><a href="lessons/week4-day5.png"><img src="lessons/week4-day5.png" alt="Week 4 Day 5"></a><figcaption>Day 5 — Capstone demo day</figcaption></figure>
+  </div>
+</main>
+</body>
+</html>

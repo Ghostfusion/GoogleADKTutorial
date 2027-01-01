@@ -1,0 +1,88 @@
+{
+  "eval_set_id": "campus_concierge_set",
+  "name": "Campus Concierge core behaviors",
+  "description": "Starter evaluation set for the ADK Field Guide capstone.",
+  "eval_cases": [
+    {
+      "eval_id": "course_search_001",
+      "conversation": [
+        {
+          "invocation_id": "turn-1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "I like robotics. What should I take?"
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "Try CS101 and ROB201. Both are introductory courses that match your robotics interest."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "search_courses",
+                "args": {
+                  "interest": "robotics"
+                }
+              }
+            ],
+            "intermediate_responses": []
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "campus_concierge",
+        "user_id": "eval_user",
+        "state": {}
+      }
+    },
+    {
+      "eval_id": "room_unknown_building_001",
+      "conversation": [
+        {
+          "invocation_id": "turn-1",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Is there a study room available in the Mars building on Monday?"
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "I couldn't find that building. I can check the library, engineering, or student union."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "check_room_availability",
+                "args": {
+                  "building": "Mars",
+                  "day": "monday"
+                }
+              }
+            ],
+            "intermediate_responses": []
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "campus_concierge",
+        "user_id": "eval_user",
+        "state": {}
+      }
+    }
+  ]
+}

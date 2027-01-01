@@ -1,19 +1,19 @@
-# Local environments and tooling
+# Local Python environments and caches
 .venv/
-.idea/
-.ruff_cache/
-.pytest_cache/
-.mypy_cache/
-
-# Python bytecode
 __pycache__/
-*.py[cod]
+*.pyc
+.pytest_cache/
 
-# Secrets and local configuration
+# Secrets
 .env
-.env.*
-!.env.example
+**/.env
 
-# Research and verification scratch space
-.research/
-shots/
+# Local agent state
+labs/campus_concierge/.adk/
+*.session.json
+sessions.db
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+.idea/
