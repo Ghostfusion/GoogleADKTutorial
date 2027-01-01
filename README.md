@@ -62,7 +62,7 @@ The same fictional company, Northstar Outdoors, runs through every week: week 1 
 ### Week 1 — Foundations
 Model + instruction + tools. Ship a support triage agent.
 
-1. Meet ADK 2: the agent runtime
+1. Meet ADK 2: the runtime
 2. The event loop, made visible
 3. Tools are contracts
 4. Instructions, models, and structured output
