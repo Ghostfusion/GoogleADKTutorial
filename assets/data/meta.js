@@ -10,11 +10,11 @@ window.ADK_META = {
   liveAgent: {
     enabled: false,
     endpoint: "",
-    runtime: "projects/604625787895/locations/us-central1/reasoningEngines/1989708952094375936",
+    runtime: "",
     project: "gen-lang-client-0223527689",
     region: "us-central1",
     model: "gemini-4-hydrogen",
-    consoleUrl: "https://console.cloud.google.com/vertex-ai/agents/agent-engines/locations/us-central1/agent-engines/1989708952094375936?project=gen-lang-client-0223527689"
+    consoleUrl: "https://console.cloud.google.com/vertex-ai/agents/agent-engines?project=gen-lang-client-0223527689"
   },
   hero: {
     eyebrow: "Field manual · ADK 2.x · 2026 edition",
