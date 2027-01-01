@@ -4,7 +4,7 @@ A four-week, browser-based course on Google's **Agent Development Kit (ADK) 2.x*
 
 **Live tutorial:** https://ghostfusion.github.io/GoogleADKTutorial/
 
-- **20 daily lessons**, five per week, with objectives, code, traces, quizzes, and source notes.
+- **20 daily lessons**, five per week, with objectives, code, quizzes, and source notes.
 - **6 interactive labs** that make the runtime visible without an API key or network call.
 - **60 quiz questions**, local progress/notes persistence, and a Markdown progress export.
 - **1 capstone** with a target architecture, deliverables, rubric, and 12-item checklist.
@@ -88,7 +88,7 @@ Graphs, routes, teams. Build the Refund Desk Workflow.
 Harden and defend the capstone.
 
 16. Checks that gate changes
-17. Observability: traces, metrics, and the cost of a turn
+17. Observability: logs, metrics, and the cost of a turn
 18. Security, interop, and choosing a runtime
 19. Capstone sprint: build and harden
 20. Capstone review and what to learn next
@@ -108,7 +108,7 @@ The labs are deterministic in-browser simulations, not calls to a live model. Th
 
 ## Capstone
 
-**Northstar Support Copilot** must triage a request, look up the order, apply a deterministic refund policy, enforce the `$150` human-approval threshold and `$500` hard cap in code, pause for approval through `RequestInput`, deny ineligible or fraud-flagged requests, and produce a grounded reply with a trace and a validation suite.
+**Northstar Support Copilot** must triage a request, look up the order, apply a deterministic refund policy, enforce the `$150` human-approval threshold and `$500` hard cap in code, pause for approval through `RequestInput`, deny ineligible or fraud-flagged requests, and produce a grounded reply with a log and a validation suite.
 
 The capstone page includes:
 
