@@ -120,14 +120,6 @@ The capstone page includes:
 - A four-level rubric across six axes.
 - Markdown export of all course progress.
 
-## Deployment status
-
-### Agent Runtime deployment
-
-The previous Vertex AI Agent Runtime (Agent Engine) deployment in `us-central1` (project `gen-lang-client-0223527689`, engine `projects/604625787895/locations/us-central1/reasoningEngines/1989708952094375936`) has been deleted. No Agent Runtime engine remains deployed.
-
-> **Status:** The live chat widget has been removed from the tutorial. The Agent Runtime engine, Cloud Run proxy service (`northstar-chat-proxy`), proxy service account, reference implementation, and `chat-proxy/` source have all been deleted.
-
 ## Research and version basis
 
 Research is primary-source first: official docs, release notes, package metadata, and the installed package, with independent reviews used for corroboration and failure modes.
