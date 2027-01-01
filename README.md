@@ -10,7 +10,7 @@ A four-week, browser-based course on Google's **Agent Development Kit (ADK) 2.x*
 - **1 capstone** with a target architecture.
 - **1 research dossier** in the app and in [`RESEARCH.md`](RESEARCH.md).
 
-Course target and verification date: **ADK Python 2.17.1**, verified **December 31, 2026**.
+Course target and check date: **ADK Python 2.17.1**, checked **December 31, 2026**.
 
 ## Quick start
 
@@ -102,7 +102,7 @@ The labs are deterministic in-browser simulations, not calls to a live model. Th
 | Storage | Where data lives | Write all four key types, start a new session, switch users, restart the server; compare in-memory and database modes |
 | Refund Router | Code decides control flow | Run order `1042` (`AUTO`), `1088` (`APPROVAL`), `1099` (`DENY`), and missing details (`CLARIFY`); pause, approve/reject, and inspect the run history |
 | Pattern Picker | Pick the simplest orchestration | Score fixed steps vs model-chosen steps vs changing teams; see why a deterministic workflow usually wins for known refund rules |
-| Gate | Verification as a gate | Change trajectory and response thresholds; compare a literal judge with a semantic judge; fail a run before it reaches users |
+| Gate | Quality gate | Change trajectory and response thresholds; compare a literal judge with a semantic judge; fail a run before it reaches users |
 | Compass | Scenario recommendations | Try demo scenarios; read the recommendation it returns |
 
 ## Capstone
@@ -119,7 +119,7 @@ The capstone page includes:
 
 Research is primary-source first: official docs, release notes, package metadata, and the installed package, with independent reviews used for corroboration and failure modes.
 
-| Fact | Value at verification |
+| Fact | Value at check |
 | --- | --- |
 | PyPI `google-adk` | `2.17.1` |
 | Python requirement | `>=3.11` |
@@ -167,19 +167,19 @@ The full dossier, stale-claim table, and source notes are in the app at `#/resea
 
 The pre-existing files (`.venv/`, `.idea/`, packaging config, `uv.lock`, `.python-version`) were left in place. `main.py` now serves the tutorial instead of the original placeholder.
 
-## Verification notes
+## Check notes
 
 Checked on December 31, 2026:
 
 - `node --check` passed for `assets/app.js`, `assets/labs.js`, and all five `assets/data/*.js` files.
 - Browser crawl of all 30 routes (home, 20 lessons, lab index, six labs, capstone, research): zero route failures, zero page errors, zero console errors.
-- Lab branches verified: event-loop injection/approval/refund, router `AUTO`/`APPROVAL`/`DENY`/risk, in-memory and database restart behavior, gate threshold/judge behavior, pattern-picker scoring, compass recommendations.
-- Verified across reload: lesson completion, quiz answer, lab checkbox, field note, and capstone check.
-- Mobile checked at 390px and 320px across all 30 routes: no horizontal overflow or expanded layout viewport; menu/sidebar open and Escape-close behavior verified.
+- Lab branches tested: event-loop injection/approval/refund, router `AUTO`/`APPROVAL`/`DENY`/risk, in-memory and database restart behavior, gate threshold/judge behavior, pattern-picker scoring, compass recommendations.
+- Reload check: lesson completion, quiz answer, lab checkbox, field note, and capstone check.
+- Mobile checked at 390px and 320px across all 30 routes: no horizontal overflow or expanded layout viewport; menu/sidebar open and Escape-close behavior checked.
 - Every cited external URL returned HTTP 200; all internal hash links resolved; all external links use `target="_blank"` with `noopener noreferrer`.
 
 ## Limits
 
 - The six browser labs are concept simulators, not the ADK runtime. Use your own `adk web` workspace to run real agents.
-- Version-specific behavior is marked in the lessons. Re-verify release notes and APIs before upgrading past `google-adk==2.17.1`.
+- Version-specific behavior is marked in the lessons. Re-check release notes and APIs before upgrading past `google-adk==2.17.1`.
 - This is educational material. Northstar Outdoors is fictional; nothing here moves real money.
