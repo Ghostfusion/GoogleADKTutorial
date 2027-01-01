@@ -6,7 +6,7 @@ A four-week, browser-based course on Google's **Agent Development Kit (ADK) 2.x*
 
 - **20 daily lessons**, five per week, with objectives, code, quizzes, and source notes.
 - **6 interactive labs** that make the runtime visible without an API key or network call.
-- **60 quiz questions**, local progress/notes persistence, and a Markdown progress export.
+- **60 quiz questions** and local progress/notes persistence.
 - **1 capstone** with a target architecture.
 - **1 research dossier** in the app and in [`RESEARCH.md`](RESEARCH.md).
 
@@ -48,10 +48,10 @@ No API key, build step, or package install is needed to use the browser course. 
 | `#/labs/state-scope` | Session, user, app, temp scopes; new session, switch user, restart, database mode |
 | `#/labs/router` | Fan-out checks, `JoinNode`, `AUTO`/`APPROVAL`/`DENY`/`CLARIFY`, human pause and resume |
 | `#/labs/pattern-picker` | Score a scenario against single agent, workflow, dynamic workflow, and collaborative team |
-| `#/capstone` | Architecture, Markdown export |
+| `#/capstone` | Architecture |
 | `#/research` | Findings, stale claims, and grouped sources |
 
-Progress, quiz answers, lab checkboxes, capstone checks, and field notes are stored in `localStorage` under `adk-field-guide-v1`. Nothing is sent to a server. The capstone page exports the current state as Markdown and can reset it.
+Progress, quiz answers, lab checkboxes, capstone checks, and field notes are stored in `localStorage` under `adk-field-guide-v1`. Nothing is sent to a server.
 
 ## Four-week syllabus
 
@@ -115,7 +115,6 @@ The capstone page includes:
 - Target architecture diagram: deterministic checks fan out to a `JoinNode`, `risk_router` selects a route, and one final LLM node writes the reply.
 - Include: working agent package, orchestration map, safety memo, validation set, execution plan, and a five-minute demo.
 - A 12-point definition-of-done review with local progress.
-- Markdown export of all course progress.
 
 ## Research and version basis
 
@@ -156,7 +155,7 @@ The full dossier, stale-claim table, and source notes are in the app at `#/resea
 ├── RESEARCH.md
 └── assets/
     ├── styles.css              # responsive editorial design system
-    ├── app.js                  # hash router, lessons, quiz, progress, export
+    ├── app.js                  # hash router, lessons, quiz, progress
     ├── labs.js                 # six deterministic lab simulators
     ├── data/
     │   ├── meta.js             # course metadata, research dossier, capstone
@@ -176,7 +175,7 @@ Checked on December 31, 2026:
 - `node --check` passed for `assets/app.js`, `assets/labs.js`, and all five `assets/data/*.js` files.
 - Browser crawl of all 30 routes (home, 20 lessons, lab index, six labs, capstone, research): zero route failures, zero page errors, zero console errors.
 - Lab branches verified: event-loop injection/approval/refund, router `AUTO`/`APPROVAL`/`DENY`/risk, state-scope in-memory and database restart behavior, gate threshold/judge behavior, pattern-picker scoring, compass recommendations.
-- Persistence verified across reload: lesson completion, quiz answer, lab checkbox, field note, and capstone check; Markdown export produced a 3,110-byte file with the expected sections.
+- Persistence verified across reload: lesson completion, quiz answer, lab checkbox, field note, and capstone check.
 - Mobile checked at 390px and 320px across all 30 routes: no horizontal overflow or expanded layout viewport; menu/sidebar open and Escape-close behavior verified.
 - Every cited external URL returned HTTP 200; all internal hash links resolved; all external links use `target="_blank"` with `noopener noreferrer`.
 
