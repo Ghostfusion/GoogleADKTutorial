@@ -115,7 +115,7 @@ The capstone page includes:
 - Target architecture diagram: deterministic checks fan out to a `JoinNode`, `risk_router` selects a route, and one final LLM node writes the reply.
 - Include: working agent package, orchestration map, safety memo, validation set, execution plan, and a five-minute demo.
 - A 12-point definition-of-done review with local progress.
-- A four-level assessment across six axes.
+- A four-level scale across six axes.
 - Markdown export of all course progress.
 
 ## Research and version basis
