@@ -9,7 +9,7 @@ The public tutorial at https://ghostfusion.github.io/GoogleADKTutorial/ is stati
 - Restricts CORS to the tutorial origins and applies a per-IP rate limit.
 - Keeps messages out of server logs.
 
-> **Status:** Deleted. The Cloud Run service `northstar-chat-proxy` has been removed, and its service account's `roles/aiplatform.user` binding was removed. The tutorial widget is disabled in `assets/data/meta.js`. `LIVE_CHAT_ENABLED=0` remains the kill switch in `env.prod.yaml` and makes `/api/chat` return `503` before any Vertex AI call if the service is redeployed.
+> **Status:** Deleted. The Cloud Run service `northstar-chat-proxy` and its service account have been removed. The tutorial widget is disabled in `assets/data/meta.js`. `LIVE_CHAT_ENABLED=0` remains the kill switch in `env.prod.yaml` and makes `/api/chat` return `503` before any Vertex AI call if the service is redeployed.
 
 ## Environment
 
@@ -47,4 +47,4 @@ gcloud run deploy northstar-chat-proxy \
   --set-env-vars AGENT_RUNTIME_URL=...,ALLOWED_ORIGINS=https://ghostfusion.github.io,LIVE_CHAT_ENABLED=0
 ```
 
-The Cloud Run service account (`northstar-chat-proxy@gen-lang-client-0223527689.iam.gserviceaccount.com`) needs `roles/aiplatform.user` only when the live preview is enabled. To re-enable, redeploy the service, restore that binding, set `LIVE_CHAT_ENABLED=1`, and restore the proxy endpoint in `assets/data/meta.js` with `enabled: true`.
+The Cloud Run service account (`northstar-chat-proxy@gen-lang-client-0223527689.iam.gserviceaccount.com`) needs `roles/aiplatform.user` only when the live preview is enabled. To re-enable, recreate the service account, grant it `roles/aiplatform.user`, redeploy the service, set `LIVE_CHAT_ENABLED=1`, and restore the proxy endpoint in `assets/data/meta.js` with `enabled: true`.
