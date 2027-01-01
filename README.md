@@ -126,11 +126,7 @@ The capstone page includes:
 
 The previous Vertex AI Agent Runtime (Agent Engine) deployment in `us-central1` (project `gen-lang-client-0223527689`, engine `projects/604625787895/locations/us-central1/reasoningEngines/1989708952094375936`) has been deleted. No Agent Runtime engine remains deployed.
 
-When enabled, the home page includes a **Test the deployed Northstar agent** chat widget. It calls a small public Cloud Run proxy in `chat-proxy/` (`northstar-chat-proxy`), which authenticates to Agent Runtime server-side and handles `RequestInput` approval pauses. Users can try order `1042` (auto refund), `1088` (human approval), and `1099` (denied).
-
-> **Note:** The chat widget is a public demo proxy, responses may take a few seconds, and requests may be rate-limited (10 messages/min per IP). Don’t send personal data.
-
-> **Status:** The live preview is disabled. The Agent Runtime engine, Cloud Run proxy service (`northstar-chat-proxy`), and proxy service account have all been deleted, and the reference implementation has been removed from this repository. The widget makes no Vertex AI calls.
+> **Status:** The live preview is disabled. The Agent Runtime engine, Cloud Run proxy service (`northstar-chat-proxy`), proxy service account, reference implementation, and `chat-proxy/` source have all been deleted. The home page widget makes no Vertex AI calls.
 
 ## Research and version basis
 
