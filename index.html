@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ADK Field Guide — a four-week interactive course on Google's Agent Development Kit</title>
+  <meta name="description" content="A four-week, hands-on ADK 2.x course: build, guard, orchestrate, evaluate, and deploy a production-grade support copilot.">
+  <meta name="theme-color" content="#12241D">
+  <link rel="stylesheet" href="assets/styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2312241D'/%3E%3Cpath d='M14 44 24 20h6l10 24h-6l-2-6H22l-2 6h-6Zm10-11h6l-3-8-3 8Z' fill='%23D7F064'/%3E%3Ccircle cx='48' cy='24' r='6' fill='%23F3EEDF'/%3E%3C/svg%3E">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <a class="brand" href="#/" aria-label="ADK Field Guide — home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 44 44" width="34" height="34" fill="none">
+          <rect x="1.5" y="1.5" width="41" height="41" rx="8" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="14" cy="14" r="3.5" fill="currentColor"/>
+          <circle cx="30" cy="14" r="3.5" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="22" cy="30" r="3.5" fill="currentColor"/>
+          <path d="M17 15.5 20.5 27M27.5 15.5 23.5 27M17.5 14h9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <strong>ADK</strong>
+        <span>Field Guide</span>
+      </span>
+    </a>
+
+    <nav class="topnav" id="topnav" aria-label="Primary navigation">
+      <a href="#/" data-nav="home">Overview</a>
+      <a href="#/lesson/w1d1" data-nav="course">Course</a>
+      <a href="#/labs" data-nav="labs">Labs</a>
+      <a href="#/capstone" data-nav="capstone">Capstone</a>
+      <a href="#/research" data-nav="research">Research</a>
+    </nav>
+
+    <div class="topbar-meta">
+      <a class="progress-pill" href="#/lesson/w1d1" id="progress-pill" aria-label="Course progress">
+        <span class="progress-ring" id="progress-ring" aria-hidden="true"><span></span></span>
+        <span class="progress-copy"><strong id="progress-count">0/20</strong><span>lessons</span></span>
+      </a>
+      <button class="icon-btn menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="topnav">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1"></main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <span class="footer-mark">ADK / Field Guide</span>
+        <p>Independent educational course. Google Agent Development Kit is Apache-2.0 licensed. Verify version-specific APIs before production use.</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://adk.dev/" target="_blank" rel="noopener noreferrer">Official ADK docs ↗</a>
+        <a href="https://github.com/google/adk-python" target="_blank" rel="noopener noreferrer">adk-python on GitHub ↗</a>
+        <a href="#/research">Research dossier</a>
+      </div>
+      <p class="footer-fine">Research verified December 31, 2026 · Course targets ADK Python 2.17.1 · Progress is stored only in this browser.</p>
+    </div>
+  </footer>
+
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="assets/data/meta.js"></script>
+  <script src="assets/data/week1.js"></script>
+  <script src="assets/data/week2.js"></script>
+  <script src="assets/data/week3.js"></script>
+  <script src="assets/data/week4.js"></script>
+  <script src="assets/labs.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+# Local environments and tooling
+.venv/
+.idea/
+.ruff_cache/
+.pytest_cache/
+.mypy_cache/
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+
+# Research and verification scratch space
+.research/
+shots/
