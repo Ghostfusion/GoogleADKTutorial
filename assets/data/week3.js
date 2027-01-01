@@ -467,7 +467,7 @@ async for event in runner.run_async(
             tone: "note",
             title: "Graph HITL vs. tool confirmation",
             body: [
-              "Tool confirmation lives inside an LLM agent's tool call and is not supported with DatabaseSessionService or VertexAiSessionService. Graph <code>RequestInput</code> is a node-level pause, works with resumable workflows, and can sit before a deterministic refund function — no model needed at the pause. For money movement in production, prefer the graph pause."
+              "Tool confirmation lives inside an LLM agent's tool call and is not supported with DatabaseSessionService or managed session services. Graph <code>RequestInput</code> is a node-level pause, works with resumable workflows, and can sit before a deterministic refund function — no model needed at the pause. For money movement in production, prefer the graph pause."
             ]
           },
           {
@@ -538,7 +538,7 @@ def check_order(node_input: dict) -> dict:
             q: "Why might a production graph approval be safer than tool confirmation?",
             options: [
               "Tool confirmation cannot show a dialog.",
-              "Tool confirmation is documented as unsupported with DatabaseSessionService and VertexAiSessionService, while graph HITL works with resumable workflows.",
+              "Tool confirmation is documented as unsupported with DatabaseSessionService and managed session services, while graph HITL works with resumable workflows.",
               "Graph HITL does not need a human.",
               "Graph HITL bypasses the need for policy checks."
             ],

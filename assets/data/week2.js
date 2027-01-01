@@ -102,7 +102,7 @@ reply_agent = Agent(
             type: "text",
             title: "Choosing a SessionService",
             body: [
-              "ADK's in-memory session service is for tests and quick demos: everything is lost on restart. A database-backed service (for example SQLAlchemy/SQLite via <code>DatabaseSessionService</code>) or the managed <code>VertexAiSessionService</code> is needed for persistence. Local <code>adk web</code> now stores sessions in <code>.adk/session.db</code> by default, which is why your trace survives a browser refresh.",
+              "ADK's in-memory session service is for tests and quick demos: everything is lost on restart. A database-backed service (for example SQLAlchemy/SQLite via <code>DatabaseSessionService</code>) or a managed session service is needed for persistence. Local <code>adk web</code> now stores sessions in <code>.adk/session.db</code> by default, which is why your trace survives a browser refresh.",
               "Do not put secrets or large binary blobs in state. State should be serializable primitives and small dictionaries. Use Artifacts for files and a secret manager for credentials."
             ]
           }
@@ -456,7 +456,7 @@ def issue_refund(order_id: str, amount_usd: float, tool_context: ToolContext) ->
             tone: "caution",
             title: "Tool confirmation has known limits",
             body: [
-              "ADK's current docs state that tool confirmation is <strong>not supported</strong> with <code>DatabaseSessionService</code> or <code>VertexAiSessionService</code>. If your production design needs those session stores, use a graph <code>RequestInput</code> pause (Week 3) or an external approval workflow before calling the money-moving tool. Do not discover this during a launch review."
+              "ADK's current docs state that tool confirmation is <strong>not supported</strong> with <code>DatabaseSessionService</code> or managed session services. If your production design needs those session stores, use a graph <code>RequestInput</code> pause (Week 3) or an external approval workflow before calling the money-moving tool. Do not discover this during a launch review."
             ]
           },
           {
@@ -501,7 +501,7 @@ def issue_refund(order_id: str, amount_usd: float, tool_context: ToolContext) ->
             why: "Confirmation gates a specific tool call. Exfiltration needs least-privilege tools, egress controls, and sandboxing; you cannot rely on the user noticing every outbound request."
           },
           {
-            q: "You deploy with VertexAiSessionService and need human approval before refunds. What should you do?",
+            q: "You deploy with a managed session service and need human approval before refunds. What should you do?",
             options: [
               "Use FunctionTool(require_confirmation=True) and assume it works.",
               "Design around the documented limitation: use a resumable Workflow RequestInput pause or an external approval step before calling the refund tool.",
@@ -509,7 +509,7 @@ def issue_refund(order_id: str, amount_usd: float, tool_context: ToolContext) ->
               "Ask the model to wait 60 seconds."
             ],
             answer: 1,
-            why: "The tool confirmation docs explicitly mark VertexAiSessionService and DatabaseSessionService as unsupported. A graph-level HITL pause is the robust alternative."
+            why: "The tool confirmation docs explicitly mark managed session services and DatabaseSessionService as unsupported. A graph-level HITL pause is the robust alternative."
           },
           {
             q: "What does advanced confirmation add over the boolean wrapper?",
@@ -891,7 +891,7 @@ root_agent = Agent(
             tone: "warn",
             title: "Known limitation to record",
             body: [
-              "Advanced confirmation inside a tool is not supported with <code>DatabaseSessionService</code> or <code>VertexAiSessionService</code>. Your Week 2 project uses the local/in-memory path. In Week 3 you will move the approval into a resumable workflow, which is the design to use with managed session storage."
+              "Advanced confirmation inside a tool is not supported with <code>DatabaseSessionService</code> or managed session services. Your Week 2 project uses the local/in-memory path. In Week 3 you will move the approval into a resumable workflow, which is the design to use with managed session storage."
             ]
           }
         ],

@@ -137,7 +137,7 @@ Key findings taught in the course:
 
 - **ADK 2 uses a graph workflow runtime.** Agents, tools, and Python functions are nodes; edges define control flow; `START` is the entry point. Legacy `_run_async_impl()` overrides are bypassed by the 2.x engine.
 - **Version skew is real.** Python is the reference implementation and has the deepest testing/cloud tooling; non-Python feature matrices differ. Pin the SDK version you test.
-- **Guardrails belong in code.** Tool confirmation pauses a call, but the docs note it is not supported with DatabaseSessionService or VertexAiSessionService; pair confirmation with in-tool policy, callbacks, or deterministic routing.
+- **Guardrails belong in code.** Tool confirmation pauses a call, but the docs note it is not supported with DatabaseSessionService or some managed session services; pair confirmation with in-tool policy, callbacks, or deterministic routing.
 - **Check trajectories, not just prose.** ADK includes exact/in-order/any-order trajectory criteria, response matching, scoring, groundedness, safety, and user simulation. Token and call counts are informational efficiency data.
 - **MCP and A2A are integration boundaries, not orchestration substitutes.** Use a Workflow when your control flow is known; use MCP for tools and A2A for cross-stack agents.
 - **Old tutorials go stale quickly.** Claims that ADK 2 supports only Python/Go, that Python 3.10 is enough, or that custom execution should override `_run_async_impl()` are outdated for 2.17.1.

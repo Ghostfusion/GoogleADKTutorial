@@ -612,7 +612,7 @@ async def fetch_shipping_status(order_id: str) -> dict:
             title: "Model selection",
             body: [
               "ADK documentation uses <code>gemini-flash-latest</code> in examples because it tracks the latest Flash model on the Gemini API. That is convenient for learning and dangerous for production: a silent alias upgrade can change behavior. Pin an exact model identifier when behavior matters, and use your evaluation suite as the upgrade gate.",
-              "The alias may not resolve on regional Vertex AI endpoints. The ADK 2 codelab explicitly switches to a concrete model such as <code>gemini-2.5-flash</code> for Vertex. Always confirm the model ID against the provider and region you are actually using."
+              "The alias may not resolve on regional Google Cloud endpoints. The ADK 2 codelab explicitly switches to a concrete model such as <code>gemini-2.5-flash</code> for Google Cloud. Always confirm the model ID against the provider and region you are actually using."
             ]
           },
           {
@@ -623,13 +623,13 @@ async def fetch_shipping_status(order_id: str) -> dict:
 # northstar/.env
 GOOGLE_API_KEY="AIza..."
 
-# Lane B — Google Cloud / Vertex AI
+# Lane B — Google Cloud
 # gcloud auth application-default login
 # northstar/.env
 GOOGLE_GENAI_USE_ENTERPRISE=TRUE
 GOOGLE_CLOUD_PROJECT="your-project-id"
 GOOGLE_CLOUD_LOCATION="us-central1"`,
-            caption: "GOOGLE_GENAI_USE_ENTERPRISE replaces the older GOOGLE_GENAI_USE_VERTEXAI name; both are accepted on recent versions. Pick one lane per environment."
+            caption: "GOOGLE_GENAI_USE_ENTERPRISE selects the Google Cloud lane; an older flag name is still accepted on recent versions. Pick one lane per environment."
           },
           {
             type: "text",

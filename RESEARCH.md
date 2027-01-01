@@ -48,7 +48,7 @@ ADK ships criteria for exact, in-order, or any-order tool trajectories; ROUGE-1 
 
 ### 6. Guardrails belong in code, not only in the prompt
 
-ADK documents in-tool policies, callbacks and plugins, tool confirmation, least-privilege auth, sandboxed code execution, tracing, and network perimeters. Tool confirmation pauses a tool call, but the docs note it is not supported with `DatabaseSessionService` or `VertexAiSessionService` — a constraint to design around.
+ADK documents in-tool policies, callbacks and plugins, tool confirmation, least-privilege auth, sandboxed code execution, tracing, and network perimeters. Tool confirmation pauses a tool call, but the docs note it is not supported with `DatabaseSessionService` or some managed session services — a constraint to design around.
 
 ### 7. MCP is how tools plug in; A2A is how agents talk across stacks
 

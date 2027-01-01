@@ -119,7 +119,7 @@ window.ADK_META = {
       {
         tag: "Safety",
         title: "Guardrails belong in code, not only in the prompt.",
-        body: "ADK documents in-tool policies, callbacks and plugins, tool confirmation, least-privilege auth, sandboxed code execution, tracing, and network perimeters. Tool confirmation pauses a tool call, but the docs note it is not supported with DatabaseSessionService or VertexAiSessionService — a constraint to design around.",
+        body: "ADK documents in-tool policies, callbacks and plugins, tool confirmation, least-privilege auth, sandboxed code execution, tracing, and network perimeters. Tool confirmation pauses a tool call, but the docs note it is not supported with DatabaseSessionService or some managed session services — a constraint to design around.",
         source: "ADK safety · Tool confirmation"
       },
       {
