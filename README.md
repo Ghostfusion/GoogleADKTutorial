@@ -88,7 +88,7 @@ Graphs, routes, teams. Build the Refund Desk Workflow.
 Harden and defend the capstone.
 
 16. Checks that gate changes
-17. Observability: logs, metrics, and the cost of a turn
+17. Observability: metrics and the cost of a turn
 18. Security, interop, and choosing a runtime
 19. Capstone sprint: build and harden
 20. Capstone review and what to learn next
@@ -101,14 +101,14 @@ The labs are deterministic in-browser simulations, not calls to a live model. Th
 | --- | --- | --- |
 | Event Loop | One turn at a time | Step through invocation → model events → tool results → state commit; switch to the approval case and watch the pause; try the injection case and watch code block it |
 | State Scope | Where state lives | Write all four key types, start a new session, switch users, restart the server; compare in-memory and database modes |
-| Refund Router | Code decides control flow | Run order `1042` (`AUTO`), `1088` (`APPROVAL`), `1099` (`DENY`), and missing details (`CLARIFY`); pause, approve/reject, and inspect the run log |
+| Refund Router | Code decides control flow | Run order `1042` (`AUTO`), `1088` (`APPROVAL`), `1099` (`DENY`), and missing details (`CLARIFY`); pause, approve/reject, and inspect the run history |
 | Pattern Picker | Pick the simplest orchestration | Score fixed steps vs model-chosen steps vs changing teams; see why a deterministic workflow usually wins for known refund rules |
 | Gate | Validation as a gate | Change trajectory and response thresholds; compare a literal judge with a semantic rubric judge; fail a run before it reaches users |
 | Compass | Scenario recommendations | Try demo scenarios; read the recommendation it returns |
 
 ## Capstone
 
-**Northstar Support Copilot** must triage a request, look up the order, apply a deterministic refund policy, enforce the `$150` human-approval threshold and `$500` hard cap in code, pause for approval through `RequestInput`, deny ineligible or fraud-flagged requests, and produce a grounded reply with a log and a validation suite.
+**Northstar Support Copilot** must triage a request, look up the order, apply a deterministic refund policy, enforce the `$150` human-approval threshold and `$500` hard cap in code, pause for approval through `RequestInput`, deny ineligible or fraud-flagged requests, and produce a grounded reply with a summary and a validation suite.
 
 The capstone page includes:
 
