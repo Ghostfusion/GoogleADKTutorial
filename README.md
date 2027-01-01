@@ -1,8 +1,10 @@
 # ADK Field Guide — a 4-week interactive tutorial
 
-A self-contained, browser-based course that teaches Google's **Agent Development Kit (ADK 2.x)** by building one evolving project: **Campus Concierge**, a student-services agent.
+ A self-contained, browser-based course that teaches Google's **Agent Development Kit (ADK 2.x)** by building one evolving project: **Campus Concierge**, a student-services agent.
 
-Research snapshot: **2026-12-31**. Package observed: `google-adk 2.17.1` on PyPI. Python-first.
+ **Live tutorial:** https://ghostfusion.github.io/GoogleADKTutorial/
+
+ Research snapshot: **2026-12-31**. Package observed: `google-adk 2.17.1` on PyPI. Python-first.
 
 ## Start the tutorial
 
