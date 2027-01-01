@@ -113,7 +113,7 @@ The labs are deterministic in-browser simulations, not calls to a live model. Th
 The capstone page includes:
 
 - Target architecture diagram: deterministic checks fan out to a `JoinNode`, `risk_router` selects a route, and one final LLM node writes the reply.
-- Six deliverables: working agent package, orchestration map, safety memo, validation set, maintenance plan, and a five-minute demo.
+- Six deliverables: working agent package, orchestration map, safety memo, validation set, handoff plan, and a five-minute demo.
 - A 12-item definition-of-done checklist with local progress.
 - A four-level rubric across six axes.
 - Markdown export of all course progress.
