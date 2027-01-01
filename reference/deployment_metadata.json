@@ -1,0 +1,9 @@
+{
+  "remote_agent_runtime_id": "projects/604625787895/locations/us-central1/reasoningEngines/1989708952094375936",
+  "deployment_timestamp": "2027-01-01T01:01:52.926785+00:00",
+  "deployment_target": "agent_runtime",
+  "is_a2a": true,
+  "language": "python",
+  "agent_directory": "northstar",
+  "app_name": "northstar"
+}

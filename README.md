@@ -127,6 +127,18 @@ The capstone page includes:
 
 `reference/northstar/` contains the complete Week 3 graph from the course as a runnable ADK project: 13 nodes, 20 edges, 11 model-free tests.
 
+### Agent Runtime deployment
+
+The reference is also deployed to Vertex AI Agent Runtime (Agent Engine) in `us-central1`:
+
+- **Agent Runtime:** `projects/604625787895/locations/us-central1/reasoningEngines/1989708952094375936`
+- **Project:** `gen-lang-client-0223527689` (Gemini Project)
+- **Console:** https://console.cloud.google.com/vertex-ai/agents/agent-engines/locations/us-central1/agent-engines/1989708952094375936?project=gen-lang-client-0223527689
+
+Redeploy from `reference/` with `agents-cli deploy --project=gen-lang-client-0223527689 --region=us-central1 --no-confirm-project --no-wait`.
+
+### Run locally
+
 ```bash
 cd reference
 python -m venv .venv
@@ -134,7 +146,7 @@ python -m venv .venv
 # macOS/Linux: source .venv/bin/activate
 python -m pip install "google-adk==2.17.1"
 copy northstar\.env.example northstar\.env
-# edit northstar\.env and set GOOGLE_API_KEY
+# set GOOGLE_CLOUD_PROJECT or use the commented Gemini API alternative
 adk web northstar
 ```
 

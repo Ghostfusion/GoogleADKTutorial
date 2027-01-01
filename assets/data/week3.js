@@ -798,13 +798,16 @@ root_agent = Workflow(
             type: "code",
             language: "python",
             title: "northstar/refund_desk.py — complete Week 3 reference",
-            code: `import re
+            code: `import os
+import re
 from typing import Literal
 
 from google.adk import Agent, Context, Event, Workflow
 from google.adk.events import RequestInput
 from google.adk.workflow import DEFAULT_ROUTE, JoinNode, RetryConfig, node
 from pydantic import BaseModel
+
+MODEL = os.getenv("NORTHSTAR_MODEL", "gemini-flash-latest")
 
 ORDERS = {
     "1042": {"status": "shipped", "total_usd": 89.0, "damaged": True, "customer": "Maya Chen"},
@@ -958,7 +961,7 @@ def clarify(node_input: dict) -> dict:
 
 compose_reply = Agent(
     name="compose_reply",
-    model="gemini-flash-latest",
+    model=MODEL,
     input_schema=ReplyFacts,
     instruction=(
         "Write a concise, empathetic Northstar Outdoors reply using ONLY the supplied facts. "
