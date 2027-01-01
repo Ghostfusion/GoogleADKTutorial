@@ -88,7 +88,7 @@ Graphs, routes, teams. Build the Refund Desk Workflow.
 Harden and defend the capstone.
 
 16. Checks that gate changes
-17. Observability and the cost of a turn
+17. The cost of a turn
 18. Security, interop, and choosing a runtime
 19. Capstone sprint: build and harden
 20. Capstone review and what to learn next
@@ -113,7 +113,7 @@ The labs are deterministic in-browser simulations, not calls to a live model. Th
 The capstone page includes:
 
 - Target architecture diagram: deterministic checks fan out to a `JoinNode`, `risk_router` selects a route, and one final LLM node writes the reply.
-- Six deliverables: working agent package, orchestration map, safety memo, validation set, observability plan, and a five-minute demo.
+- Six deliverables: working agent package, orchestration map, safety memo, validation set, monitoring plan, and a five-minute demo.
 - A 12-item definition-of-done checklist with local progress.
 - A four-level rubric across six axes.
 - Markdown export of all course progress.
